@@ -1,0 +1,106 @@
+[
+  {
+    "ghsa_id": "GHSA-v36f-rjg3-3v46",
+    "cve_id": "CVE-2026-140004",
+    "summary": "websocket-driver: Message corruption and denial of service triggered by crafted client message",
+    "html_url": "https://github.com/advisories/GHSA-v36f-rjg3-3v46",
+    "severity": "critical",
+    "published_at": "2026-12-01T18:20:33Z",
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H",
+      "score": 9.1
+    },
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "websocket-driver"
+        },
+        "vulnerable_version_range": "< 0.8.0",
+        "first_patched_version": "0.8.0"
+      }
+    ]
+  },
+  {
+    "ghsa_id": "GHSA-ghv9-86vm-4v8m",
+    "cve_id": "CVE-2026-137199",
+    "summary": "cross-spawn: Command injection on Windows when spawning batch files",
+    "html_url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+    "severity": "critical",
+    "published_at": "2026-12-01T02:58:48Z",
+    "cvss": {
+      "vector_string": null,
+      "score": null
+    },
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "cross-spawn"
+        },
+        "vulnerable_version_range": ">= 7.0.0, < 7.1.0",
+        "first_patched_version": "7.1.0"
+      },
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "cross-spawn"
+        },
+        "vulnerable_version_range": "< 6.0.7",
+        "first_patched_version": "6.0.7"
+      }
+    ]
+  },
+  {
+    "ghsa_id": "GHSA-c4hm-4h84-2cf3",
+    "cve_id": "CVE-2026-59726",
+    "summary": "ruflo MCP bridge allows unauthenticated remote code execution in default Docker Compose deployments",
+    "html_url": "https://github.com/advisories/GHSA-c4hm-4h84-2cf3",
+    "severity": "critical",
+    "published_at": "2026-11-24T21:01:10Z",
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+      "score": 10
+    },
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "ruflo"
+        },
+        "vulnerable_version_range": "< 3.16.3",
+        "first_patched_version": "3.16.3"
+      }
+    ]
+  },
+  {
+    "ghsa_id": "GHSA-xqc2-xf4c-x3h3",
+    "cve_id": "CVE-2026-126187",
+    "summary": "React: Unauthenticated Remote Code Execution in React Server Components",
+    "html_url": "https://github.com/advisories/GHSA-xqc2-xf4c-x3h3",
+    "severity": "critical",
+    "published_at": "2026-11-10T22:44:12Z",
+    "cvss": {
+      "vector_string": null,
+      "score": null
+    },
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "react-server-dom-parcel"
+        },
+        "vulnerable_version_range": ">= 19.0.0, < 19.0.9",
+        "first_patched_version": "19.0.9"
+      },
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "react-server-dom-parcel"
+        },
+        "vulnerable_version_range": ">= 19.1.0, < 19.1.10",
+        "first_patched_version": "19.1.10"
+      }
+    ]
+  }
+]

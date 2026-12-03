@@ -1,0 +1,231 @@
+{
+  "resultsPerPage": 4,
+  "startIndex": 0,
+  "totalResults": 4,
+  "format": "NVD_CVE",
+  "version": "2.0",
+  "vulnerabilities": [
+    {
+      "cve": {
+        "id": "CVE-2026-142097",
+        "sourceIdentifier": "disclosure@vulncheck.com",
+        "published": "2026-12-02T13:17:15.237",
+        "descriptions": [
+          {
+            "lang": "en",
+            "value": "Swoole before 6.1.14 and 6.2.x before 6.2.7 contains an out-of-bounds read in onAccept() of swoole_http_server_coro.cc that mishandles requests prefixed with CRLFCRLF. Remote unauthenticated attackers can make getContent() return up to 64 KB of heap memory, leaking other connections' Authorization and Cookie headers or crashing the server."
+          }
+        ],
+        "affected": [
+          {
+            "source": "disclosure@vulncheck.com",
+            "affectedData": [
+              {
+                "vendor": "swoole",
+                "product": "swoole",
+                "defaultStatus": "unaffected",
+                "repo": "https://github.com/swoole/swoole-src",
+                "packageURL": "pkg:composer/swoole/swoole",
+                "versions": [
+                  {
+                    "version": "0",
+                    "lessThan": "6.1.14",
+                    "versionType": "semver",
+                    "status": "affected"
+                  },
+                  {
+                    "version": "6.2.0",
+                    "lessThan": "6.2.7",
+                    "versionType": "semver",
+                    "status": "affected"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "metrics": {
+          "cvssMetricV31": [
+            {
+              "source": "disclosure@vulncheck.com",
+              "type": "Primary",
+              "cvssData": {
+                "version": "3.1",
+                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H",
+                "baseScore": 9.1,
+                "baseSeverity": "CRITICAL",
+                "attackVector": "NETWORK",
+                "attackComplexity": "LOW",
+                "privilegesRequired": "NONE",
+                "userInteraction": "NONE",
+                "scope": "UNCHANGED",
+                "confidentialityImpact": "HIGH",
+                "integrityImpact": "NONE",
+                "availabilityImpact": "HIGH"
+              },
+              "exploitabilityScore": 3.9,
+              "impactScore": 5.2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2026-137330",
+        "sourceIdentifier": "disclosure@vulncheck.com",
+        "published": "2026-12-02T17:17:25.510",
+        "descriptions": [
+          {
+            "lang": "en",
+            "value": "vBulletin before 6.2.2 Patch Level 1, 6.2.3 Patch Level 1 and 6.2.4 Patch Level 1 contains a PHP object injection vulnerability in BBCode attachment settings parsed via the contententry_editor render endpoint. Unauthenticated attackers can send an [ATTACH=CONFIG] tag with a serialized object chain passed to unserialize() to call arbitrary PHP functions and execute operating system commands."
+          }
+        ],
+        "affected": [
+          {
+            "source": "disclosure@vulncheck.com",
+            "affectedData": [
+              {
+                "vendor": "vBulletin",
+                "product": "vBulletin",
+                "defaultStatus": "unaffected",
+                "versions": [
+                  {
+                    "version": "0",
+                    "lessThan": "6.2.2 Patch Level 1",
+                    "versionType": "custom",
+                    "status": "affected"
+                  },
+                  {
+                    "version": "6.2.3",
+                    "lessThan": "6.2.3 Patch Level 1",
+                    "versionType": "custom",
+                    "status": "affected"
+                  },
+                  {
+                    "version": "6.2.4",
+                    "lessThan": "6.2.4 Patch Level 1",
+                    "versionType": "custom",
+                    "status": "affected"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "metrics": {
+          "cvssMetricV31": [
+            {
+              "source": "disclosure@vulncheck.com",
+              "type": "Primary",
+              "cvssData": {
+                "version": "3.1",
+                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+                "baseScore": 9.8,
+                "baseSeverity": "CRITICAL",
+                "attackVector": "NETWORK",
+                "attackComplexity": "LOW",
+                "privilegesRequired": "NONE",
+                "userInteraction": "NONE",
+                "scope": "UNCHANGED",
+                "confidentialityImpact": "HIGH",
+                "integrityImpact": "HIGH",
+                "availabilityImpact": "HIGH"
+              },
+              "exploitabilityScore": 3.9,
+              "impactScore": 5.9
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2026-990001",
+        "sourceIdentifier": "fixture@synthetic",
+        "published": "2026-12-02T10:00:00.000",
+        "descriptions": [
+          {
+            "lang": "en",
+            "value": "Use after free in V8 in Google Chrome prior to 143.0.7499.40 allows a remote attacker to execute arbitrary code via a crafted HTML page."
+          }
+        ],
+        "affected": [
+          {
+            "source": "fixture@synthetic",
+            "affectedData": [
+              {
+                "vendor": "Google",
+                "product": "Chrome"
+              }
+            ]
+          }
+        ],
+        "metrics": {
+          "cvssMetricV31": [
+            {
+              "source": "nvd@nist.gov",
+              "type": "Primary",
+              "cvssData": {
+                "version": "3.1",
+                "baseScore": 9.6
+              }
+            },
+            {
+              "source": "fixture@synthetic",
+              "type": "Secondary",
+              "cvssData": {
+                "version": "3.1",
+                "baseScore": 9.299999999999999
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2026-125160",
+        "sourceIdentifier": "fixture@synthetic",
+        "published": "2026-12-02T10:00:00.000",
+        "descriptions": [
+          {
+            "lang": "en",
+            "value": "Duplicate of a KEV entry: TYPO3 CMS extension used behind Tailscale funnel allows remote code execution."
+          }
+        ],
+        "affected": [
+          {
+            "source": "fixture@synthetic",
+            "affectedData": [
+              {
+                "vendor": "TYPO3",
+                "product": "TYPO3 CMS"
+              }
+            ]
+          }
+        ],
+        "metrics": {
+          "cvssMetricV31": [
+            {
+              "source": "nvd@nist.gov",
+              "type": "Primary",
+              "cvssData": {
+                "version": "3.1",
+                "baseScore": 9.8
+              }
+            },
+            {
+              "source": "fixture@synthetic",
+              "type": "Secondary",
+              "cvssData": {
+                "version": "3.1",
+                "baseScore": 9.5
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

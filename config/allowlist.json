@@ -1,0 +1,11 @@
+{
+  "products": [
+    "Next.js", "React", "React Native", "Expo", "Node.js", "npm", "TypeScript", "Tailwind CSS",
+    "Vitest", "ESLint", "Prettier", "Kotlin", "Gradle", "Android", "macOS", "Safari", "WebKit",
+    "Chrome", "Chromium", "Visual Studio Code", "Git", "GitHub CLI", "GitHub Actions", "Python",
+    "Deno", "Java", "OpenJDK", "Temurin", "Ollama", "Claude Code", "Model Context Protocol",
+    "FortiClient", "Tailscale", "Chrome Remote Desktop", "Microsoft Teams", "Azure CLI", "Obsidian",
+    "Raycast", "FFmpeg", "yt-dlp", "rclone", "LibreOffice", "tmux"
+  ],
+  "npmPackages": []
+}

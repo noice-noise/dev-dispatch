@@ -1,0 +1,138 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { loadAllowlist, matchesProduct, type Allowlist } from "../src/allowlist.ts";
+import { parseKev } from "../src/sources/kev.ts";
+import { parseGhsa } from "../src/sources/ghsa.ts";
+import { parseNvd } from "../src/sources/nvd.ts";
+import { fetchSecurity } from "../src/sources/security.ts";
+import { fixture, stubFetch } from "./helpers.ts";
+
+const TODAY = "2026-12-03";
+const NOW = new Date("2026-12-02T22:47:00Z");
+const allow: Allowlist = loadAllowlist(new URL("../config/allowlist.json", import.meta.url).pathname);
+const kev = fixture("kev.json");
+const ghsa = fixture("ghsa.json");
+const nvd = fixture("nvd.json");
+
+test("allowlist config lists the spec's products", () => {
+  assert.equal(allow.products.length, 43);
+  assert.ok(allow.products.includes("FortiClient"));
+});
+
+test("matchesProduct: word boundary, case-insensitive", () => {
+  assert.equal(matchesProduct("Google Chrome before 140 allows remote code execution", allow.products), "Chrome");
+  assert.equal(matchesProduct("GitLab CE 17.1 allows takeover", allow.products), null);
+  assert.equal(matchesProduct("a flaw in pnpm lockfile parsing", allow.products), null);
+  assert.equal(matchesProduct("JavaScript engine bug", allow.products), null);
+  assert.equal(matchesProduct("bug in node.js http parser", allow.products), "Node.js");
+});
+
+test("matchesProduct: longest product wins", () => {
+  assert.equal(matchesProduct("React Native bridge allows injection", allow.products), "React Native");
+  assert.equal(matchesProduct("Chrome Remote Desktop host flaw", allow.products), "Chrome Remote Desktop");
+});
+
+test("parseKev keeps entries added within 7 days, newest first", () => {
+  const items = parseKev(kev, TODAY);
+  assert.deepEqual(items.map((i) => i.id), ["CVE-2026-125160", "CVE-2026-61500", "CVE-2026-120705"]);
+  assert.deepEqual(items[0], {
+    id: "CVE-2026-125160",
+    section: "security",
+    title: "CVE-2026-125160 TYPO3 CMS Information Disclosure Vulnerability",
+    context: "TYPO3 TYPO3 CMS · actively exploited (KEV)",
+    url: "https://nvd.nist.gov/vuln/detail/CVE-2026-125160",
+  });
+});
+
+test("parseKev on first run never floods with old entries", () => {
+  assert.equal(parseKev(kev, TODAY).some((i) => i.id === "CVE-2026-118527"), false);
+});
+
+test("parseGhsa keeps allowlisted packages and product-named advisories", () => {
+  const items = parseGhsa(ghsa, { products: allow.products, npmPackages: ["websocket-driver"] });
+  assert.deepEqual(items.map((i) => i.id), ["CVE-2026-140004", "CVE-2026-126187"]);
+  assert.deepEqual(items[0], {
+    id: "CVE-2026-140004",
+    section: "security",
+    title: "websocket-driver: Message corruption and denial of service triggered by crafted client message",
+    context: "CVSS 9.1 · fix 0.8.0",
+    url: "https://github.com/advisories/GHSA-v36f-rjg3-3v46",
+  });
+  assert.equal(items[1].title, "React: Unauthenticated Remote Code Execution in React Server Components");
+  assert.equal(items[1].context, "CVSS n/a · fix 19.0.9");
+});
+
+test("parseGhsa prefixes the package when the summary does not name it", () => {
+  const [item] = parseGhsa([{ ...(ghsa as any[])[0], summary: "Crash on crafted frame" }], {
+    products: [],
+    npmPackages: ["websocket-driver"],
+  });
+  assert.equal(item.title, "websocket-driver: Crash on crafted frame");
+});
+
+test("parseGhsa falls back to the GHSA id and 'none yet' fix", () => {
+  const raw = [{ ...(ghsa as any[])[0], cve_id: null, vulnerabilities: [{ package: { name: "websocket-driver" }, first_patched_version: null }] }];
+  const [item] = parseGhsa(raw, { products: [], npmPackages: ["websocket-driver"] });
+  assert.equal(item.id, "GHSA-v36f-rjg3-3v46");
+  assert.equal(item.context, "CVSS 9.1 · fix none yet");
+});
+
+test("parseNvd keeps CVSS >= 9 CVEs matching a product, highest score first", () => {
+  const items = parseNvd(nvd, allow.products);
+  assert.deepEqual(items.map((i) => i.id), ["CVE-2026-125160", "CVE-2026-990001"]);
+  const chrome = items[1];
+  assert.equal(chrome.context, "CVSS 9.6 · Chrome");
+  assert.equal(chrome.url, "https://nvd.nist.gov/vuln/detail/CVE-2026-990001");
+  assert.ok(chrome.title.startsWith("CVE-2026-990001 Use after free in V8 in Google Chrome"));
+  assert.ok(chrome.title.endsWith("…"));
+  assert.equal(chrome.title.length, "CVE-2026-990001 ".length + 111);
+});
+
+test("parseNvd drops CVEs below 9.0", () => {
+  const low = structuredClone(nvd) as any;
+  for (const v of low.vulnerabilities) for (const m of v.cve.metrics.cvssMetricV31) m.cvssData.baseScore = 8.9;
+  assert.deepEqual(parseNvd(low, allow.products), []);
+});
+
+test("fetchSecurity orders KEV, GHSA, NVD and counts a CVE once", async () => {
+  const fetchFn = stubFetch({
+    "www.cisa.gov": kev,
+    "api.github.com": ghsa,
+    "services.nvd.nist.gov": nvd,
+  });
+  const items = await fetchSecurity(fetchFn, NOW, { products: allow.products, npmPackages: ["websocket-driver"] });
+  assert.deepEqual(items.map((i) => i.id), [
+    "CVE-2026-125160",
+    "CVE-2026-61500",
+    "CVE-2026-120705",
+    "CVE-2026-140004",
+    "CVE-2026-126187",
+    "CVE-2026-990001",
+  ]);
+  assert.equal(items[0].context, "TYPO3 TYPO3 CMS · actively exploited (KEV)");
+});
+
+test("fetchSecurity sends a token and an encoded published filter to GHSA", async () => {
+  const calls: { url: string; headers: Headers }[] = [];
+  const fetchFn = stubFetch({ "www.cisa.gov": kev, "api.github.com": ghsa, "services.nvd.nist.gov": nvd }, calls);
+  await fetchSecurity(fetchFn, NOW, allow, "tok123");
+  const gh = calls.find((c) => c.url.includes("api.github.com"))!;
+  assert.ok(gh.url.includes("published=%3E%3D2026-11-30"), gh.url);
+  assert.equal(gh.headers.get("authorization"), "Bearer tok123");
+  const nv = calls.find((c) => c.url.includes("nvd.nist.gov"))!;
+  assert.ok(nv.url.includes("pubStartDate=2026-12-01T22%3A47%3A00.000Z"), nv.url);
+});
+
+test("fetchSecurity survives one failing source, throws when all fail", async () => {
+  const one = stubFetch({ "www.cisa.gov": kev, "api.github.com": 500, "services.nvd.nist.gov": nvd });
+  assert.equal((await fetchSecurity(one, NOW, allow)).length > 0, true);
+  const none = stubFetch({ "www.cisa.gov": 500, "api.github.com": 500, "services.nvd.nist.gov": 500 });
+  await assert.rejects(fetchSecurity(none, NOW, allow));
+});
+
+test("fixtures are valid JSON files", () => {
+  for (const f of ["kev.json", "ghsa.json", "nvd.json"]) {
+    JSON.parse(readFileSync(new URL(`./fixtures/${f}`, import.meta.url), "utf8"));
+  }
+});

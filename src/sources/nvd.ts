@@ -1,0 +1,45 @@
+import { matchesProduct } from "../allowlist.ts";
+import type { Item } from "../types.ts";
+import { nvdUrl } from "./kev.ts";
+
+const MIN_SCORE = 9.0;
+const TITLE_CHARS = 110;
+
+interface Cve {
+  id: string;
+  descriptions?: { lang: string; value: string }[];
+  affected?: { affectedData?: { vendor?: string; product?: string }[] }[];
+  metrics?: Record<string, { cvssData?: { baseScore?: number } }[]>;
+}
+
+export function nvdApiUrl(now: Date): string {
+  const params = new URLSearchParams({
+    pubStartDate: new Date(now.getTime() - 86_400_000).toISOString(),
+    pubEndDate: now.toISOString(),
+    cvssV3Severity: "CRITICAL",
+  });
+  return `https://services.nvd.nist.gov/rest/json/cves/2.0?${params}`;
+}
+
+/** Highest base score across every CVSS metric and source (NVD or CNA). */
+const maxScore = (cve: Cve) =>
+  Math.max(0, ...Object.values(cve.metrics ?? {}).flat().map((m) => m.cvssData?.baseScore ?? 0));
+
+/** Critical CVEs whose vendor/product or description names an allowlisted product, highest score first. */
+export function parseNvd(json: unknown, products: string[]): Item[] {
+  const scored: { item: Item; score: number }[] = [];
+  for (const { cve } of (json as { vulnerabilities?: { cve: Cve }[] }).vulnerabilities ?? []) {
+    const score = maxScore(cve);
+    if (score < MIN_SCORE) continue;
+    const desc = cve.descriptions?.find((d) => d.lang === "en")?.value ?? "";
+    const affected = (cve.affected ?? []).flatMap((a) => a.affectedData ?? []).map((d) => `${d.vendor ?? ""} ${d.product ?? ""}`);
+    const product = matchesProduct([...affected, desc].join("\n"), products);
+    if (!product) continue;
+    const short = desc.length > TITLE_CHARS ? `${desc.slice(0, TITLE_CHARS)}…` : desc;
+    scored.push({
+      score,
+      item: { id: cve.id, section: "security", title: `${cve.id} ${short}`, context: `CVSS ${score} · ${product}`, url: nvdUrl(cve.id) },
+    });
+  }
+  return scored.sort((a, b) => b.score - a.score).map((s) => s.item);
+}
