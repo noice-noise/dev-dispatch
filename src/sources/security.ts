@@ -1,15 +1,10 @@
 import type { Allowlist } from "../allowlist.ts";
 import { digestDate } from "../date.ts";
+import { getJson } from "../http.ts";
 import type { FetchFn, Item } from "../types.ts";
 import { ghsaUrl, parseGhsa } from "./ghsa.ts";
 import { KEV_URL, parseKev } from "./kev.ts";
 import { nvdApiUrl, parseNvd } from "./nvd.ts";
-
-export async function getJson(fetchFn: FetchFn, url: string, headers: Record<string, string> = {}): Promise<unknown> {
-  const res = await fetchFn(url, { headers: { "User-Agent": "dev-dispatch", ...headers } });
-  if (!res.ok) throw new Error(`${new URL(url).hostname} answered ${res.status}`);
-  return res.json();
-}
 
 /** KEV first, then GHSA, then NVD; a CVE seen in an earlier source is dropped from later ones. */
 export async function fetchSecurity(fetchFn: FetchFn, now: Date, allow: Allowlist, githubToken?: string): Promise<Item[]> {

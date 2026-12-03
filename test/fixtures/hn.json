@@ -1,0 +1,95 @@
+{
+  "hits": [
+    {
+      "objectID": "50726701",
+      "title": "CellGemma – Model built to help accelerate discovery of new cancer therapies",
+      "url": "https://deepmind.google/models/gemma/cellgemma/",
+      "points": 562,
+      "num_comments": 112,
+      "created_at_i": 1796200883,
+      "author": "estebandalelr"
+    },
+    {
+      "objectID": "50729515",
+      "title": "Objections to \"AI\"",
+      "url": "https://eugenrochko.com/robots",
+      "points": 466,
+      "num_comments": 678,
+      "created_at_i": 1796222079,
+      "author": "speckx"
+    },
+    {
+      "objectID": "50735572",
+      "title": "Anthropic and OpenAI should release their secret internal models",
+      "url": "https://www.dwarkesh.com/p/no-internal-external-gap",
+      "points": 462,
+      "num_comments": 300,
+      "created_at_i": 1796243334,
+      "author": "jekude"
+    },
+    {
+      "objectID": "50724381",
+      "title": "OpenMono: The open-source mono font",
+      "url": "https://openmono.com/",
+      "points": 350,
+      "num_comments": 108,
+      "created_at_i": 1796179806,
+      "author": "hn-aarvin"
+    },
+    {
+      "objectID": "50724771",
+      "title": "TinyGo 0.45.0",
+      "url": "https://github.com/tinygo-org/tinygo/releases/tag/v0.45.0",
+      "points": 298,
+      "num_comments": 48,
+      "created_at_i": 1796183399,
+      "author": "iaaan"
+    },
+    {
+      "objectID": "50730556",
+      "title": "Nvidia partners with SpaceX to launch datacenters into space",
+      "url": "https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880",
+      "points": 280,
+      "num_comments": 809,
+      "created_at_i": 1796226111,
+      "author": "jonbaer"
+    },
+    {
+      "objectID": "50732125",
+      "title": "Gemini 4 Live and Gemini 4 Live Translate",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+      "points": 119,
+      "num_comments": 21,
+      "created_at_i": 1796231581,
+      "author": "meetpateltech"
+    },
+    {
+      "objectID": "50733838",
+      "title": "Truss: A programming language optimized for agent-written software",
+      "url": "https://github.com/finiteloop/truss",
+      "points": 94,
+      "num_comments": 65,
+      "created_at_i": 1796237495,
+      "author": "sram1337"
+    },
+    {
+      "objectID": "99000001",
+      "title": "Ask HN: How do you review LLM-generated code?",
+      "url": null,
+      "points": 77,
+      "num_comments": 120,
+      "created_at_i": 1796200883,
+      "author": "fixture"
+    },
+    {
+      "objectID": "99000002",
+      "title": "Magenta: color theory for designers",
+      "url": "https://www.example.com/magenta",
+      "points": 300,
+      "num_comments": 10,
+      "created_at_i": 1796200883,
+      "author": "fixture"
+    }
+  ],
+  "nbHits": 10
+}
