@@ -1,0 +1,15 @@
+{
+  "name": "dev-dispatch",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Daily dev digest (security, AI, GitHub trending, verse) to Discord and RSS",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm test"
+  }
+}
