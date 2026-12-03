@@ -114,13 +114,13 @@ test("fetchSecurity orders KEV, GHSA, NVD and counts a CVE once", async () => {
 });
 
 test("fetchSecurity sends a token and an encoded published filter to GHSA", async () => {
-  const calls: { url: string; headers: Headers }[] = [];
+  const calls: Parameters<typeof stubFetch>[1] = [];
   const fetchFn = stubFetch({ "www.cisa.gov": kev, "api.github.com": ghsa, "services.nvd.nist.gov": nvd }, calls);
   await fetchSecurity(fetchFn, NOW, allow, "tok123");
-  const gh = calls.find((c) => c.url.includes("api.github.com"))!;
+  const gh = calls!.find((c) => c.url.includes("api.github.com"))!;
   assert.ok(gh.url.includes("published=%3E%3D2026-11-30"), gh.url);
   assert.equal(gh.headers.get("authorization"), "Bearer tok123");
-  const nv = calls.find((c) => c.url.includes("nvd.nist.gov"))!;
+  const nv = calls!.find((c) => c.url.includes("nvd.nist.gov"))!;
   assert.ok(nv.url.includes("pubStartDate=2026-12-01T22%3A47%3A00.000Z"), nv.url);
 });
 
