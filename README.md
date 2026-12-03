@@ -1,0 +1,64 @@
+# Dev Dispatch
+
+A daily morning digest for developers, posted to a Discord channel and published as an RSS feed. It runs on GitHub Actions at 06:47 Philippine time (22:47 UTC), so no machine has to stay on.
+
+## Sections
+
+| Section | Source | What gets in |
+|---|---|---|
+| 🔴 Security | [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog), [GitHub Advisory Database](https://github.com/advisories), [NVD](https://nvd.nist.gov/) | New KEV entries (last 7 days), then critical npm advisories for allowlisted packages or products, then NVD CVEs with CVSS 9.0+ that name an allowlisted product |
+| 🤖 AI | [Hacker News](https://news.ycombinator.com/) via the Algolia API | Stories from the last 24 hours with 50+ points whose title names an AI keyword |
+| ⭐ GitHub Trending | [github.com/trending](https://github.com/trending) | Top repos by stars gained today |
+| 📖 Verse of the Day | `data/verses.json` (KJV) | One verse, rotating by day of year |
+
+Each section shows at most 5 items. An item shown once stays hidden for 30 days (7 days for trending repos). A source that fails or times out shows "Unavailable today" and the rest of the digest still posts.
+
+## Run locally
+
+Requires Node 24 or newer.
+
+```bash
+npm ci
+npm run check            # typecheck + tests
+node src/main.ts --dry-run
+```
+
+A dry run prints the Discord payload and writes `docs/feed.xml`. It posts nothing and leaves `state/` alone.
+
+## Allowlist
+
+`config/allowlist.json` decides which security items count:
+
+- `products`: names matched as whole words against NVD vendor/product fields, NVD descriptions and advisory summaries.
+- `npmPackages`: npm package names matched against GitHub advisories.
+
+Edit `products` by hand. Refresh `npmPackages` from your local projects with:
+
+```bash
+npm run sync-allowlist            # reads ~/dev/*/package.json
+npm run sync-allowlist -- ../src  # or another folder
+```
+
+Commit the result; the workflow only sees what is in the repo.
+
+## Setup
+
+1. Push this repo to GitHub.
+2. Settings → Pages: deploy from branch `main`, folder `/docs`.
+3. Create a webhook in the Discord channel (Channel settings → Integrations → Webhooks) and store it as a repository secret:
+
+   ```bash
+   gh secret set DISCORD_WEBHOOK_URL
+   ```
+
+4. Run it once by hand: `gh workflow run dispatch.yml`.
+
+The feed is served at `https://<owner>.github.io/dev-dispatch/feed.xml`.
+
+## How a run works
+
+1. Build the digest from all sources (15 s timeout each), skipping items already shown.
+2. Post to Discord.
+3. Only if the post succeeded: update `state/seen.json`, `state/history.json` and `docs/feed.xml`, and commit them.
+
+If the post fails, nothing is committed and the run fails, so GitHub emails the repo owner. Re-running on the same day reposts the same digest and replaces that day's RSS item.
