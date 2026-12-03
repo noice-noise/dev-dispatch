@@ -39,6 +39,7 @@ export function parseGhsa(json: unknown, allow: Allowlist): Item[] {
       title: named ? a.summary : `${pkg}: ${a.summary}`,
       context: `CVSS ${a.cvss?.score ?? "n/a"} · fix ${vuln?.first_patched_version ?? "none yet"}`,
       url: a.html_url,
+      source: "ghsa",
     });
   }
   return out;

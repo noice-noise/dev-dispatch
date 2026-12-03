@@ -6,7 +6,7 @@ A daily morning digest for developers, posted to a Discord channel and published
 
 | Section | Source | What gets in |
 |---|---|---|
-| 🔴 Security | [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog), [GitHub Advisory Database](https://github.com/advisories), [NVD](https://nvd.nist.gov/) | New KEV entries (last 7 days), then critical npm advisories for allowlisted packages or products, then NVD CVEs with CVSS 9.0+ that name an allowlisted product |
+| 🔴 Security | [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog), [GitHub Advisory Database](https://github.com/advisories), [NVD](https://nvd.nist.gov/) | Up to 2 new KEV entries (last 7 days, any vendor), then critical npm advisories for allowlisted packages or products, then NVD CVEs with CVSS 9.0+ that name an allowlisted product. Leftover KEV entries fill any empty slots or show on a later day |
 | 🤖 AI | [Hacker News](https://news.ycombinator.com/) via the Algolia API | Stories from the last 24 hours with 50+ points whose title names an AI keyword |
 | ⭐ GitHub Trending | [github.com/trending](https://github.com/trending) | Top repos by stars gained today |
 | 📖 Verse of the Day | `data/verses.json` (KJV) | One verse, rotating by day of year |

@@ -116,24 +116,22 @@ test("next-day run hides yesterday's items", async () => {
   assert.ok(!body.embeds[0].description.includes("CVE-2026-125160"));
 });
 
-test("allowlisted items capped out by KEV roll over to the next day", async () => {
+test("KEV takes at most 2 slots; stack items get the rest, leftover KEV shows the next day", async () => {
   const root = makeRoot();
   const kev5 = {
     vulnerabilities: Array.from({ length: 5 }, (_, i) => ({
       cveID: `CVE-2026-00000${i}`, vendorProject: "Acme", product: "Widget", vulnerabilityName: "Bug", dateAdded: "2026-12-02",
     })),
   };
-  const day = (now: Date) => opts(root, ok204, { now, fetchFn: stubFetch({ ...sources, "www.cisa.gov": kev5, "discord.com": ok204 }, []) });
-  const first = day(NOW);
-  const calls1: Parameters<typeof stubFetch>[1] = [];
-  first.o.fetchFn = stubFetch({ ...sources, "www.cisa.gov": kev5, "discord.com": ok204 }, calls1);
-  await run(first.o);
-  const sec1 = JSON.parse(posts(calls1!)[0].body!).embeds[0].description as string;
-  assert.ok(!sec1.includes("CVE-2026-990001"));
-  const calls2: Parameters<typeof stubFetch>[1] = [];
-  const second = day(new Date("2026-12-03T22:47:00Z"));
-  second.o.fetchFn = stubFetch({ ...sources, "www.cisa.gov": kev5, "discord.com": ok204 }, calls2);
-  await run(second.o);
-  const sec2 = JSON.parse(posts(calls2!)[0].body!).embeds[0].description as string;
-  assert.ok(sec2.includes("CVE-2026-990001"), sec2);
+  const day = async (now: Date) => {
+    const calls: Parameters<typeof stubFetch>[1] = [];
+    const { o } = opts(root, ok204, { now, fetchFn: stubFetch({ ...sources, "www.cisa.gov": kev5, "discord.com": ok204 }, calls) });
+    await run(o);
+    return JSON.parse(posts(calls!)[0].body!).embeds[0].description as string;
+  };
+  const sec1 = await day(NOW);
+  assert.equal(new Set(sec1.match(/CVE-2026-00000\d/g)).size, 2, sec1);
+  assert.ok(sec1.includes("CVE-2026-990001"), sec1);
+  const sec2 = await day(new Date("2026-12-03T22:47:00Z"));
+  assert.ok(sec2.includes("CVE-2026-000002") && sec2.includes("CVE-2026-000003"), sec2);
 });

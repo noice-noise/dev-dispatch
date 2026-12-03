@@ -8,6 +8,8 @@ export interface Item {
   title: string;
   context: string;
   url: string;
+  /** Which security feed produced the item; used to cap KEV slots. */
+  source?: "kev" | "ghsa" | "nvd";
 }
 
 export interface SectionResult {

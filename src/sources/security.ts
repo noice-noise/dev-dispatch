@@ -47,3 +47,13 @@ export async function fetchSecurity(
   }
   return out;
 }
+
+/** KEV entries skip the allowlist, so they get at most this many slots ahead of stack items. */
+export const KEV_SLOTS = 2;
+
+/** First KEV_SLOTS KEV items, then everything else in order, then the remaining KEV items. */
+export function arrangeSecurity(items: Item[], kevSlots = KEV_SLOTS): Item[] {
+  const kev = items.filter((i) => i.source === "kev");
+  const rest = items.filter((i) => i.source !== "kev");
+  return [...kev.slice(0, kevSlots), ...rest, ...kev.slice(kevSlots)];
+}

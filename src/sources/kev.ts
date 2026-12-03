@@ -28,5 +28,6 @@ export function parseKev(json: unknown, today: string): Item[] {
       .filter(Boolean)
       .join(" · "),
     url: nvdUrl(e.cveID),
+    source: "kev",
   }));
 }

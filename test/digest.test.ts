@@ -76,3 +76,18 @@ test("onError hears which source failed and why", async () => {
   await buildDigest(sources({ ai: fail }), [], TODAY, 15000, (s, e) => heard.push(`${s}: ${(e as Error).message}`));
   assert.deepEqual(heard, ["ai: boom"]);
 });
+
+test("security: KEV capped at 2, stack items next, leftover KEV fills the rest", async () => {
+  const kev = mk("security", 4).map((i) => ({ ...i, id: `kev-${i.id}`, source: "kev" as const }));
+  const stack = mk("security", 2).map((i) => ({ ...i, id: `nvd-${i.id}`, source: "nvd" as const }));
+  const d = await buildDigest(sources({ security: ok([...kev, ...stack]) }), [], TODAY);
+  assert.deepEqual(d.sections[0].items.map((i) => i.id), ["kev-security-0", "kev-security-1", "nvd-security-0", "nvd-security-1", "kev-security-2"]);
+});
+
+test("security: seen KEV entries free their slots for the next KEV entries", async () => {
+  const kev = mk("security", 4).map((i) => ({ ...i, id: `kev-${i.id}`, source: "kev" as const }));
+  const stack = mk("security", 3).map((i) => ({ ...i, id: `nvd-${i.id}`, source: "nvd" as const }));
+  const seen = ["kev-security-0", "kev-security-1"].map((id) => ({ id, section: "security" as const, date: "2026-12-01" }));
+  const d = await buildDigest(sources({ security: ok([...kev, ...stack]) }), seen, TODAY);
+  assert.deepEqual(d.sections[0].items.map((i) => i.id), ["kev-security-2", "kev-security-3", "nvd-security-0", "nvd-security-1", "nvd-security-2"]);
+});

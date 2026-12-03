@@ -42,6 +42,7 @@ test("parseKev keeps entries added within 7 days, newest first", () => {
     title: "CVE-2026-125160 TYPO3 CMS Information Disclosure Vulnerability",
     context: "TYPO3 TYPO3 CMS · actively exploited (KEV)",
     url: "https://nvd.nist.gov/vuln/detail/CVE-2026-125160",
+    source: "kev",
   });
 });
 
@@ -58,6 +59,7 @@ test("parseGhsa keeps allowlisted packages and product-named advisories", () => 
     title: "websocket-driver: Message corruption and denial of service triggered by crafted client message",
     context: "CVSS 9.1 · fix 0.8.0",
     url: "https://github.com/advisories/GHSA-v36f-rjg3-3v46",
+    source: "ghsa",
   });
   assert.equal(items[1].title, "React: Unauthenticated Remote Code Execution in React Server Components");
   assert.equal(items[1].context, "CVSS n/a · fix 19.0.9");
@@ -142,4 +144,10 @@ test("fetchSecurity keeps KEV and GHSA when NVD hangs", async () => {
   const fetchFn = stubFetch({ "www.cisa.gov": kev, "api.github.com": ghsa, "services.nvd.nist.gov": hang });
   const items = await fetchSecurity(fetchFn, NOW, { products: allow.products, npmPackages: ["websocket-driver"] }, undefined, 30);
   assert.deepEqual(items.map((i) => i.id), ["CVE-2026-125160", "CVE-2026-61500", "CVE-2026-120705", "CVE-2026-140004", "CVE-2026-126187"]);
+});
+
+test("security items carry their source", async () => {
+  const fetchFn = stubFetch({ "www.cisa.gov": kev, "api.github.com": ghsa, "services.nvd.nist.gov": nvd });
+  const items = await fetchSecurity(fetchFn, NOW, { products: allow.products, npmPackages: ["websocket-driver"] });
+  assert.deepEqual(items.map((i) => i.source), ["kev", "kev", "kev", "ghsa", "ghsa", "nvd"]);
 });

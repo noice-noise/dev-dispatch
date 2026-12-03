@@ -1,3 +1,4 @@
+import { arrangeSecurity } from "./sources/security.ts";
 import { isFresh } from "./state.ts";
 import { SECTION_ORDER, type Digest, type SectionId, type SectionResult, type SeenEntry, type Item } from "./types.ts";
 
@@ -28,7 +29,8 @@ export async function buildDigest(
       onError(section, r.reason);
       return { section, status: "unavailable", items: [] };
     }
-    const items = r.value.filter((item) => isFresh(item, seen, today)).slice(0, MAX_ITEMS[section]);
+    const fresh = r.value.filter((item) => isFresh(item, seen, today));
+    const items = (section === "security" ? arrangeSecurity(fresh) : fresh).slice(0, MAX_ITEMS[section]);
     return { section, status: items.length ? "ok" : "empty", items };
   });
   return { date: today, sections };

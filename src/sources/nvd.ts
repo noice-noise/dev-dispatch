@@ -39,7 +39,7 @@ export function parseNvd(json: unknown, products: string[]): Item[] {
     const short = desc.length > TITLE_CHARS ? `${desc.slice(0, TITLE_CHARS)}…` : desc;
     scored.push({
       score,
-      item: { id: cve.id, section: "security", title: `${cve.id} ${short}`, context: `CVSS ${score} · ${product}`, url: nvdUrl(cve.id) },
+      item: { id: cve.id, section: "security", title: `${cve.id} ${short}`, context: `CVSS ${score} · ${product}`, url: nvdUrl(cve.id), source: "nvd" },
     });
   }
   return scored.sort((a, b) => b.score - a.score).map((s) => s.item);
