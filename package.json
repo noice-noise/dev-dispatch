@@ -10,7 +10,8 @@
   "scripts": {
     "test": "node --test \"test/**/*.test.ts\"",
     "typecheck": "tsc --noEmit",
-    "check": "npm run typecheck && npm test"
+    "check": "npm run typecheck && npm test",
+    "sync-allowlist": "node scripts/sync-allowlist.ts"
   },
   "devDependencies": {
     "@types/node": "26.6.4",
