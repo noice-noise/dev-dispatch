@@ -11,7 +11,7 @@ export interface DiscordPayload {
   embeds: DiscordEmbed[];
 }
 
-const SECTION_STYLE: Record<SectionId, { title: string; color: number }> = {
+export const SECTION_STYLE: Record<SectionId, { title: string; color: number }> = {
   security: { title: "🔴 Security", color: 0xd93025 },
   ai: { title: "🤖 AI", color: 0x7c4dff },
   trending: { title: "⭐ GitHub Trending", color: 0xf9ab00 },
