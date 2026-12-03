@@ -91,3 +91,9 @@ test("postDiscord retries once after a 429", async () => {
   await postDiscord(stubFetch({ "discord.com": route }), HOOK, renderDiscord(digest));
   assert.equal(n, 2);
 });
+
+test("renderDiscord never cuts a long verse", () => {
+  const text = "And he said unto me, My grace is sufficient for thee: for my strength is made perfect in weakness. Most gladly therefore will I rather glory in my infirmities, that the power of Christ may rest upon me.";
+  const d: Digest = { ...digest, sections: [{ section: "verse", status: "ok", items: [item("verse", "2 Corinthians 12:9", text, "https://bg/x")] }] };
+  assert.ok(renderDiscord(d).embeds[0].description.endsWith('upon me."'));
+});

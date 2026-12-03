@@ -10,8 +10,11 @@ interface Advisory {
   vulnerabilities?: { package?: { name?: string }; first_patched_version?: string | null }[];
 }
 
+/** Seen-state dedup lets items capped out today, or missed by a failed run, appear on a later day. */
+export const LOOKBACK_DAYS = 7;
+
 export function ghsaUrl(now: Date): string {
-  const since = new Date(now.getTime() - 2 * 86_400_000).toISOString().slice(0, 10);
+  const since = new Date(now.getTime() - LOOKBACK_DAYS * 86_400_000).toISOString().slice(0, 10);
   const params = new URLSearchParams({ ecosystem: "npm", severity: "critical", per_page: "100", published: `>=${since}` });
   return `https://api.github.com/advisories?${params}`;
 }

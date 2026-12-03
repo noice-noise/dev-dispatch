@@ -20,6 +20,8 @@ export const SECTION_STYLE: Record<SectionId, { title: string; color: number }> 
 
 const MAX_DESCRIPTION = 4096;
 const MAX_TOTAL = 6000;
+/** Verses are never shortened by the size budget; the longest bundled one is about 200 chars. */
+const VERSE_MAX = 400;
 const STATUS_LINE = { empty: "_Nothing new today._", unavailable: "_Unavailable today._" } as const;
 
 const escapeMd = (s: string) => s.replace(/[\\[\]*_~`|]/g, "\\$&");
@@ -28,8 +30,8 @@ const cut = (s: string, max: number) => (s.length > max ? `${s.slice(0, Math.max
 
 function line(item: Item, titleMax: number, contextMax: number): string {
   const link = `[${escapeMd(cut(item.title, titleMax))}](${linkUrl(item.url)})`;
+  if (item.section === "verse") return `${link} "${escapeMd(cut(item.context, VERSE_MAX))}"`;
   const context = contextMax > 0 ? cut(item.context, contextMax) : "";
-  if (item.section === "verse") return context ? `${link} "${escapeMd(context)}"` : link;
   return context ? `• ${link} · ${escapeMd(context)}` : `• ${link}`;
 }
 

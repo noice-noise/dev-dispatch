@@ -6,15 +6,30 @@ import { ghsaUrl, parseGhsa } from "./ghsa.ts";
 import { KEV_URL, parseKev } from "./kev.ts";
 import { nvdApiUrl, parseNvd } from "./nvd.ts";
 
+/** Rejects when `p` takes longer than `ms`, so one slow source cannot hold up the others. */
+function withTimeout<T>(p: Promise<T>, ms: number, label: string): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`${label} timed out after ${ms} ms`)), ms);
+  });
+  return Promise.race([p, timeout]).finally(() => clearTimeout(timer));
+}
+
 /** KEV first, then GHSA, then NVD; a CVE seen in an earlier source is dropped from later ones. */
-export async function fetchSecurity(fetchFn: FetchFn, now: Date, allow: Allowlist, githubToken?: string): Promise<Item[]> {
+export async function fetchSecurity(
+  fetchFn: FetchFn,
+  now: Date,
+  allow: Allowlist,
+  githubToken?: string,
+  timeoutMs = 10_000,
+): Promise<Item[]> {
   const ghHeaders: Record<string, string> = { Accept: "application/vnd.github+json" };
   if (githubToken) ghHeaders.Authorization = `Bearer ${githubToken}`;
 
   const results = await Promise.allSettled([
-    getJson(fetchFn, KEV_URL).then((j) => parseKev(j, digestDate(now))),
-    getJson(fetchFn, ghsaUrl(now), ghHeaders).then((j) => parseGhsa(j, allow)),
-    getJson(fetchFn, nvdApiUrl(now)).then((j) => parseNvd(j, allow.products)),
+    withTimeout(getJson(fetchFn, KEV_URL), timeoutMs, "KEV").then((j) => parseKev(j, digestDate(now))),
+    withTimeout(getJson(fetchFn, ghsaUrl(now), ghHeaders), timeoutMs, "GHSA").then((j) => parseGhsa(j, allow)),
+    withTimeout(getJson(fetchFn, nvdApiUrl(now)), timeoutMs, "NVD").then((j) => parseNvd(j, allow.products)),
   ]);
   if (results.every((r) => r.status === "rejected")) {
     throw new Error(`all security sources failed: ${results.map((r) => (r as PromiseRejectedResult).reason).join("; ")}`);

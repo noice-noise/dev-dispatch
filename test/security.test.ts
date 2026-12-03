@@ -118,10 +118,10 @@ test("fetchSecurity sends a token and an encoded published filter to GHSA", asyn
   const fetchFn = stubFetch({ "www.cisa.gov": kev, "api.github.com": ghsa, "services.nvd.nist.gov": nvd }, calls);
   await fetchSecurity(fetchFn, NOW, allow, "tok123");
   const gh = calls!.find((c) => c.url.includes("api.github.com"))!;
-  assert.ok(gh.url.includes("published=%3E%3D2026-11-30"), gh.url);
+  assert.ok(gh.url.includes("published=%3E%3D2026-11-25"), gh.url);
   assert.equal(gh.headers.get("authorization"), "Bearer tok123");
   const nv = calls!.find((c) => c.url.includes("nvd.nist.gov"))!;
-  assert.ok(nv.url.includes("pubStartDate=2026-12-01T22%3A47%3A00.000Z"), nv.url);
+  assert.ok(nv.url.includes("pubStartDate=2026-11-25T22%3A47%3A00.000Z"), nv.url);
 });
 
 test("fetchSecurity survives one failing source, throws when all fail", async () => {
@@ -135,4 +135,11 @@ test("fixtures are valid JSON files", () => {
   for (const f of ["kev.json", "ghsa.json", "nvd.json"]) {
     JSON.parse(readFileSync(new URL(`./fixtures/${f}`, import.meta.url), "utf8"));
   }
+});
+
+test("fetchSecurity keeps KEV and GHSA when NVD hangs", async () => {
+  const hang = () => new Promise<Response>(() => {});
+  const fetchFn = stubFetch({ "www.cisa.gov": kev, "api.github.com": ghsa, "services.nvd.nist.gov": hang });
+  const items = await fetchSecurity(fetchFn, NOW, { products: allow.products, npmPackages: ["websocket-driver"] }, undefined, 30);
+  assert.deepEqual(items.map((i) => i.id), ["CVE-2026-125160", "CVE-2026-61500", "CVE-2026-120705", "CVE-2026-140004", "CVE-2026-126187"]);
 });

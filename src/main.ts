@@ -5,7 +5,7 @@ import { loadAllowlist } from "./allowlist.ts";
 import { digestDate } from "./date.ts";
 import { buildDigest, networkFailed } from "./digest.ts";
 import { postDiscord, renderDiscord } from "./outputs/discord.ts";
-import { renderDigestHtml, renderFeed, upsertHistory } from "./outputs/rss.ts";
+import { renderDigestHtml, renderFeed, renderIndex, upsertHistory } from "./outputs/rss.ts";
 import { fetchAi } from "./sources/hn.ts";
 import { fetchSecurity } from "./sources/security.ts";
 import { fetchTrending } from "./sources/trending.ts";
@@ -46,6 +46,7 @@ export async function run(opts: RunOptions): Promise<number> {
     seen: join(root, "state/seen.json"),
     history: join(root, "state/history.json"),
     feed: join(root, "docs/feed.xml"),
+    index: join(root, "docs/index.html"),
   };
   const allow = loadAllowlist(paths.allowlist);
   const seen = loadSeen(paths.seen);
@@ -77,6 +78,7 @@ export async function run(opts: RunOptions): Promise<number> {
   if (opts.dryRun) {
     log(JSON.stringify(payload, null, 2));
     write(paths.feed, feed);
+    write(paths.index, renderIndex(nextHistory));
     log(`dry run: wrote ${paths.feed}, posted nothing, state unchanged`);
     return 0;
   }
@@ -97,6 +99,7 @@ export async function run(opts: RunOptions): Promise<number> {
   saveSeen(paths.seen, pruneSeen(recordSeen(seen, shown, today), today));
   write(paths.history, JSON.stringify(nextHistory, null, 2) + "\n");
   write(paths.feed, feed);
+  write(paths.index, renderIndex(nextHistory));
   log(`posted ${shown.length} items, state saved`);
   return 0;
 }

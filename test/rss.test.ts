@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { renderDigestHtml, renderFeed, upsertHistory } from "../src/outputs/rss.ts";
+import { renderDigestHtml, renderFeed, renderIndex, upsertHistory } from "../src/outputs/rss.ts";
 import type { Digest, HistoryEntry } from "../src/types.ts";
 
 const SITE = "https://example.github.io/dev-dispatch/";
@@ -58,4 +58,18 @@ test("renderFeed output is well-escaped XML", () => {
   const xml = renderFeed([h("2026-12-03", renderDigestHtml(digest))], SITE);
   assert.ok(!xml.includes("<script"));
   assert.equal(/&(?!(amp|lt|gt|quot|apos|#\d+);)/.test(xml), false);
+});
+
+test("renderFeed links each item to its day on the index page", () => {
+  const xml = renderFeed([h("2026-12-03")], SITE);
+  assert.ok(xml.includes(`<link>${SITE}#2026-12-03</link>`));
+});
+
+test("renderIndex has an anchor per day and links the feed", () => {
+  const html = renderIndex([h("2026-12-03", "<p>a</p>"), h("2026-12-02", "<p>b</p>")]);
+  assert.ok(html.startsWith("<!DOCTYPE html>"));
+  assert.ok(html.includes('<section id="2026-12-03">'));
+  assert.ok(html.includes('<section id="2026-12-02">'));
+  assert.ok(html.includes('<link rel="alternate" type="application/rss+xml" title="Dev Dispatch" href="feed.xml">'));
+  assert.ok(html.indexOf("2026-12-03") < html.indexOf("2026-12-02"));
 });

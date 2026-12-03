@@ -56,6 +56,7 @@ test("happy path posts, records seen ids and writes the feed", async () => {
   assert.ok(seen.some((e) => e.id === "CVE-2026-125160" && e.date === "2026-12-03"));
   assert.ok(seen.some((e) => e.id === "hn:50726701"));
   assert.equal((read(root, "docs/feed.xml").match(/<item>/g) ?? []).length, 1);
+  assert.ok(read(root, "docs/index.html").includes('<section id="2026-12-03">'));
   assert.ok(logs.every((l) => !l.includes("SECRET-TOKEN")));
 });
 
@@ -113,4 +114,26 @@ test("next-day run hides yesterday's items", async () => {
   await run(next.o);
   const body = JSON.parse(posts(next.calls)[0].body!) as { embeds: { description: string }[] };
   assert.ok(!body.embeds[0].description.includes("CVE-2026-125160"));
+});
+
+test("allowlisted items capped out by KEV roll over to the next day", async () => {
+  const root = makeRoot();
+  const kev5 = {
+    vulnerabilities: Array.from({ length: 5 }, (_, i) => ({
+      cveID: `CVE-2026-00000${i}`, vendorProject: "Acme", product: "Widget", vulnerabilityName: "Bug", dateAdded: "2026-12-02",
+    })),
+  };
+  const day = (now: Date) => opts(root, ok204, { now, fetchFn: stubFetch({ ...sources, "www.cisa.gov": kev5, "discord.com": ok204 }, []) });
+  const first = day(NOW);
+  const calls1: Parameters<typeof stubFetch>[1] = [];
+  first.o.fetchFn = stubFetch({ ...sources, "www.cisa.gov": kev5, "discord.com": ok204 }, calls1);
+  await run(first.o);
+  const sec1 = JSON.parse(posts(calls1!)[0].body!).embeds[0].description as string;
+  assert.ok(!sec1.includes("CVE-2026-990001"));
+  const calls2: Parameters<typeof stubFetch>[1] = [];
+  const second = day(new Date("2026-12-03T22:47:00Z"));
+  second.o.fetchFn = stubFetch({ ...sources, "www.cisa.gov": kev5, "discord.com": ok204 }, calls2);
+  await run(second.o);
+  const sec2 = JSON.parse(posts(calls2!)[0].body!).embeds[0].description as string;
+  assert.ok(sec2.includes("CVE-2026-990001"), sec2);
 });

@@ -1,5 +1,6 @@
 import { matchesProduct } from "../allowlist.ts";
 import type { Item } from "../types.ts";
+import { LOOKBACK_DAYS } from "./ghsa.ts";
 import { nvdUrl } from "./kev.ts";
 
 const MIN_SCORE = 9.0;
@@ -14,7 +15,7 @@ interface Cve {
 
 export function nvdApiUrl(now: Date): string {
   const params = new URLSearchParams({
-    pubStartDate: new Date(now.getTime() - 86_400_000).toISOString(),
+    pubStartDate: new Date(now.getTime() - LOOKBACK_DAYS * 86_400_000).toISOString(),
     pubEndDate: now.toISOString(),
     cvssV3Severity: "CRITICAL",
   });

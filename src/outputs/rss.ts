@@ -36,7 +36,7 @@ export function renderFeed(h: HistoryEntry[], siteUrl: string): string {
     .map(
       (e) => `    <item>
       <title>Dev Dispatch · ${e.date}</title>
-      <link>${escapeXml(siteUrl)}</link>
+      <link>${escapeXml(siteUrl)}#${e.date}</link>
       <guid isPermaLink="false">dev-dispatch-${e.date}</guid>
       <pubDate>${pubDate(e.date)}</pubDate>
       <description>${escapeXml(e.html)}</description>
@@ -53,5 +53,26 @@ export function renderFeed(h: HistoryEntry[], siteUrl: string): string {
 ${items}
   </channel>
 </rss>
+`;
+}
+
+/** Static page with every kept digest, one anchored section per day (RSS item links point here). */
+export function renderIndex(h: HistoryEntry[]): string {
+  const sections = h.map((e) => `<section id="${e.date}">\n<h2>Dev Dispatch · ${e.date}</h2>\n${e.html}\n</section>`).join("\n");
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dev Dispatch</title>
+<link rel="alternate" type="application/rss+xml" title="Dev Dispatch" href="feed.xml">
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem}section{margin-bottom:3rem}li{margin:.4rem 0}</style>
+</head>
+<body>
+<h1>Dev Dispatch</h1>
+<p><a href="feed.xml">RSS feed</a></p>
+${sections}
+</body>
+</html>
 `;
 }
