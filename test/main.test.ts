@@ -1,0 +1,116 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { run, type RunOptions } from "../src/main.ts";
+import { fixture, fixtureText, stubFetch } from "./helpers.ts";
+
+const NOW = new Date("2026-12-02T22:47:00Z");
+const HOOK = "https://discord.com/api/webhooks/1/SECRET-TOKEN";
+const repo = new URL("..", import.meta.url).pathname;
+
+function makeRoot(): string {
+  const root = mkdtempSync(join(tmpdir(), "dispatch-"));
+  cpSync(join(repo, "config"), join(root, "config"), { recursive: true });
+  cpSync(join(repo, "data"), join(root, "data"), { recursive: true });
+  mkdirSync(join(root, "state"));
+  writeFileSync(join(root, "state/seen.json"), "[]\n");
+  writeFileSync(join(root, "state/history.json"), "[]\n");
+  return root;
+}
+
+const sources = {
+  "www.cisa.gov": fixture("kev.json"),
+  "api.github.com": fixture("ghsa.json"),
+  "services.nvd.nist.gov": fixture("nvd.json"),
+  "hn.algolia.com": fixture("hn.json"),
+  "github.com": fixtureText("trending.html"),
+};
+
+function opts(root: string, discord: unknown, over: Partial<RunOptions> = {}) {
+  const calls: Parameters<typeof stubFetch>[1] = [];
+  const logs: string[] = [];
+  const o: RunOptions = {
+    now: NOW,
+    root,
+    dryRun: false,
+    fetchFn: stubFetch({ ...sources, "discord.com": discord }, calls),
+    env: { DISCORD_WEBHOOK_URL: HOOK, SITE_URL: "https://example.github.io/dev-dispatch/" },
+    log: (s) => logs.push(s),
+    ...over,
+  };
+  return { o, calls: calls!, logs };
+}
+
+const ok204 = () => new Response(null, { status: 204 });
+const read = (root: string, f: string) => readFileSync(join(root, f), "utf8");
+const posts = (calls: NonNullable<Parameters<typeof stubFetch>[1]>) => calls.filter((c) => c.url.includes("discord.com"));
+
+test("happy path posts, records seen ids and writes the feed", async () => {
+  const root = makeRoot();
+  const { o, calls, logs } = opts(root, ok204);
+  assert.equal(await run(o), 0);
+  assert.equal(posts(calls).length, 1);
+  const seen = JSON.parse(read(root, "state/seen.json")) as { id: string; date: string }[];
+  assert.ok(seen.some((e) => e.id === "CVE-2026-125160" && e.date === "2026-12-03"));
+  assert.ok(seen.some((e) => e.id === "hn:50726701"));
+  assert.equal((read(root, "docs/feed.xml").match(/<item>/g) ?? []).length, 1);
+  assert.ok(logs.every((l) => !l.includes("SECRET-TOKEN")));
+});
+
+test("Discord failure returns 1 and leaves state untouched", async () => {
+  const root = makeRoot();
+  const { o, logs } = opts(root, 500);
+  assert.equal(await run(o), 1);
+  assert.equal(read(root, "state/seen.json"), "[]\n");
+  assert.equal(read(root, "state/history.json"), "[]\n");
+  assert.equal(existsSync(join(root, "docs/feed.xml")), false);
+  assert.ok(logs.some((l) => l.includes("500")));
+  assert.ok(logs.every((l) => !l.includes("SECRET-TOKEN")));
+});
+
+test("all network sources failing returns 1 without posting", async () => {
+  const root = makeRoot();
+  const calls: Parameters<typeof stubFetch>[1] = [];
+  const dead = stubFetch({ "www.cisa.gov": 500, "api.github.com": 500, "services.nvd.nist.gov": 500, "hn.algolia.com": 500, "github.com": 500, "discord.com": ok204 }, calls);
+  const { o } = opts(root, ok204, { fetchFn: dead });
+  assert.equal(await run(o), 1);
+  assert.equal(posts(calls!).length, 0);
+});
+
+test("dry run posts nothing, keeps state, writes the feed", async () => {
+  const root = makeRoot();
+  const { o, calls, logs } = opts(root, ok204, { dryRun: true });
+  assert.equal(await run(o), 0);
+  assert.equal(posts(calls).length, 0);
+  assert.equal(read(root, "state/seen.json"), "[]\n");
+  assert.ok(existsSync(join(root, "docs/feed.xml")));
+  assert.ok(logs.some((l) => l.includes('"embeds"')));
+});
+
+test("missing webhook returns 1 before writing anything", async () => {
+  const root = makeRoot();
+  const { o } = opts(root, ok204, { env: { SITE_URL: "https://x/" } });
+  assert.equal(await run(o), 1);
+  assert.equal(read(root, "state/seen.json"), "[]\n");
+});
+
+test("same-day re-run reposts the same digest and keeps one history entry", async () => {
+  const root = makeRoot();
+  const first = opts(root, ok204);
+  await run(first.o);
+  const second = opts(root, ok204);
+  assert.equal(await run(second.o), 0);
+  assert.equal(posts(second.calls)[0].body, posts(first.calls)[0].body);
+  assert.equal((JSON.parse(read(root, "state/history.json")) as unknown[]).length, 1);
+});
+
+test("next-day run hides yesterday's items", async () => {
+  const root = makeRoot();
+  await run(opts(root, ok204).o);
+  const next = opts(root, ok204, { now: new Date("2026-12-03T22:47:00Z") });
+  await run(next.o);
+  const body = JSON.parse(posts(next.calls)[0].body!) as { embeds: { description: string }[] };
+  assert.ok(!body.embeds[0].description.includes("CVE-2026-125160"));
+});

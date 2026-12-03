@@ -1,0 +1,118 @@
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { loadAllowlist } from "./allowlist.ts";
+import { digestDate } from "./date.ts";
+import { buildDigest, networkFailed } from "./digest.ts";
+import { postDiscord, renderDiscord } from "./outputs/discord.ts";
+import { renderDigestHtml, renderFeed, upsertHistory } from "./outputs/rss.ts";
+import { fetchAi } from "./sources/hn.ts";
+import { fetchSecurity } from "./sources/security.ts";
+import { fetchTrending } from "./sources/trending.ts";
+import { fetchVerse } from "./sources/verse.ts";
+import { loadSeen, pruneSeen, recordSeen, saveSeen } from "./state.ts";
+import type { FetchFn, HistoryEntry } from "./types.ts";
+
+export interface RunOptions {
+  now: Date;
+  root: string;
+  dryRun: boolean;
+  fetchFn: FetchFn;
+  env: { DISCORD_WEBHOOK_URL?: string; GITHUB_TOKEN?: string; SITE_URL?: string };
+  log: (s: string) => void;
+}
+
+const DEFAULT_SITE_URL = "https://noice-noise.github.io/dev-dispatch/";
+
+function write(path: string, text: string): void {
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, text);
+}
+
+function loadHistory(path: string): HistoryEntry[] {
+  return existsSync(path) ? (JSON.parse(readFileSync(path, "utf8")) as HistoryEntry[]) : [];
+}
+
+/**
+ * One dispatch run. Order: build, post, then write state. Nothing is written
+ * unless the post succeeded (dry run writes only the feed). Returns the exit code.
+ */
+export async function run(opts: RunOptions): Promise<number> {
+  const { now, root, fetchFn, env, log } = opts;
+  const today = digestDate(now);
+  const paths = {
+    allowlist: join(root, "config/allowlist.json"),
+    verses: join(root, "data/verses.json"),
+    seen: join(root, "state/seen.json"),
+    history: join(root, "state/history.json"),
+    feed: join(root, "docs/feed.xml"),
+  };
+  const allow = loadAllowlist(paths.allowlist);
+  const seen = loadSeen(paths.seen);
+  const history = loadHistory(paths.history);
+
+  const digest = await buildDigest(
+    {
+      security: () => fetchSecurity(fetchFn, now, allow, env.GITHUB_TOKEN),
+      ai: () => fetchAi(fetchFn, now),
+      trending: () => fetchTrending(fetchFn),
+      verse: () => fetchVerse(today, paths.verses),
+    },
+    seen,
+    today,
+    15_000,
+    (section, err) => log(`${section} unavailable: ${err instanceof Error ? err.message : String(err)}`),
+  );
+  log(`digest ${today}: ${digest.sections.map((s) => `${s.section}=${s.status}(${s.items.length})`).join(" ")}`);
+
+  if (networkFailed(digest)) {
+    log("every network source failed; nothing posted");
+    return 1;
+  }
+
+  const payload = renderDiscord(digest);
+  const nextHistory = upsertHistory(history, { date: today, html: renderDigestHtml(digest) });
+  const feed = renderFeed(nextHistory, env.SITE_URL || DEFAULT_SITE_URL);
+
+  if (opts.dryRun) {
+    log(JSON.stringify(payload, null, 2));
+    write(paths.feed, feed);
+    log(`dry run: wrote ${paths.feed}, posted nothing, state unchanged`);
+    return 0;
+  }
+
+  if (!env.DISCORD_WEBHOOK_URL) {
+    log("DISCORD_WEBHOOK_URL is not set");
+    return 1;
+  }
+
+  try {
+    await postDiscord(fetchFn, env.DISCORD_WEBHOOK_URL, payload);
+  } catch (err) {
+    log(`post failed, state unchanged: ${err instanceof Error ? err.message : String(err)}`);
+    return 1;
+  }
+
+  const shown = digest.sections.flatMap((s) => s.items);
+  saveSeen(paths.seen, pruneSeen(recordSeen(seen, shown, today), today));
+  write(paths.history, JSON.stringify(nextHistory, null, 2) + "\n");
+  write(paths.feed, feed);
+  log(`posted ${shown.length} items, state saved`);
+  return 0;
+}
+
+if (import.meta.main) {
+  const code = await run({
+    now: new Date(),
+    root: fileURLToPath(new URL("..", import.meta.url)),
+    dryRun: process.argv.includes("--dry-run"),
+    fetchFn: fetch,
+    env: {
+      DISCORD_WEBHOOK_URL: process.env.DISCORD_WEBHOOK_URL,
+      GITHUB_TOKEN: process.env.GITHUB_TOKEN,
+      SITE_URL: process.env.SITE_URL,
+    },
+    log: (s) => console.log(s),
+  });
+  process.exit(code);
+}
