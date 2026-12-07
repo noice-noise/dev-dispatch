@@ -97,14 +97,34 @@ test("missing webhook returns 1 before writing anything", async () => {
   assert.equal(read(root, "state/seen.json"), "[]\n");
 });
 
-test("same-day re-run reposts the same digest and keeps one history entry", async () => {
+test("same-day re-run skips without posting or touching state", async () => {
+  const root = makeRoot();
+  await run(opts(root, ok204).o);
+  const before = read(root, "state/history.json");
+  const second = opts(root, ok204);
+  assert.equal(await run(second.o), 0);
+  assert.equal(second.calls.length, 0);
+  assert.equal(read(root, "state/history.json"), before);
+  assert.ok(second.logs.some((l) => l.includes("already posted")));
+});
+
+test("forced same-day re-run reposts the same digest and keeps one history entry", async () => {
   const root = makeRoot();
   const first = opts(root, ok204);
   await run(first.o);
-  const second = opts(root, ok204);
+  const second = opts(root, ok204, { force: true });
   assert.equal(await run(second.o), 0);
   assert.equal(posts(second.calls)[0].body, posts(first.calls)[0].body);
   assert.equal((JSON.parse(read(root, "state/history.json")) as unknown[]).length, 1);
+});
+
+test("dry run still builds on a day already posted", async () => {
+  const root = makeRoot();
+  await run(opts(root, ok204).o);
+  const dry = opts(root, ok204, { dryRun: true });
+  assert.equal(await run(dry.o), 0);
+  assert.ok(dry.calls.length > 0);
+  assert.equal(posts(dry.calls).length, 0);
 });
 
 test("next-day run hides yesterday's items", async () => {

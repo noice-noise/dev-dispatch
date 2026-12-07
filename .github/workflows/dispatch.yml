@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "47 22 * * *" # 06:47 Asia/Manila
   workflow_dispatch:
+    inputs:
+      force:
+        description: Post again even if today's digest is already out
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -18,6 +23,10 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Branch tip, not the trigger sha: a run queued behind another must
+          # see the history that run committed, or it would post twice.
+          ref: ${{ github.ref }}
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -35,6 +44,7 @@ jobs:
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           GITHUB_TOKEN: ${{ github.token }}
+          FORCE: ${{ inputs.force }}
 
       - name: Commit state and feed
         run: |

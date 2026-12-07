@@ -17,6 +17,8 @@ export interface RunOptions {
   now: Date;
   root: string;
   dryRun: boolean;
+  /** Post again even if today's digest is already in history. */
+  force?: boolean;
   fetchFn: FetchFn;
   env: { DISCORD_WEBHOOK_URL?: string; GITHUB_TOKEN?: string; SITE_URL?: string };
   log: (s: string) => void;
@@ -35,7 +37,9 @@ function loadHistory(path: string): HistoryEntry[] {
 
 /**
  * One dispatch run. Order: build, post, then write state. Nothing is written
- * unless the post succeeded (dry run writes only the feed). Returns the exit code.
+ * unless the post succeeded (dry run writes only the feed). A day already in
+ * history is skipped unless forced, so a late or repeated trigger never posts
+ * twice. Returns the exit code.
  */
 export async function run(opts: RunOptions): Promise<number> {
   const { now, root, fetchFn, env, log } = opts;
@@ -51,6 +55,11 @@ export async function run(opts: RunOptions): Promise<number> {
   const allow = loadAllowlist(paths.allowlist);
   const seen = loadSeen(paths.seen);
   const history = loadHistory(paths.history);
+
+  if (!opts.dryRun && !opts.force && history.some((h) => h.date === today)) {
+    log(`digest ${today} already posted; skipping (force to repost)`);
+    return 0;
+  }
 
   const digest = await buildDigest(
     {
@@ -109,6 +118,7 @@ if (import.meta.main) {
     now: new Date(),
     root: fileURLToPath(new URL("..", import.meta.url)),
     dryRun: process.argv.includes("--dry-run"),
+    force: process.argv.includes("--force") || process.env.FORCE === "true",
     fetchFn: fetch,
     env: {
       DISCORD_WEBHOOK_URL: process.env.DISCORD_WEBHOOK_URL,
