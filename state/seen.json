@@ -1,1 +1,82 @@
-[]
+[
+  {
+    "id": "CVE-2026-139934",
+    "section": "security",
+    "date": "2026-12-07"
+  },
+  {
+    "id": "CVE-2026-145055",
+    "section": "security",
+    "date": "2026-12-07"
+  },
+  {
+    "id": "CVE-2026-145650",
+    "section": "security",
+    "date": "2026-12-07"
+  },
+  {
+    "id": "CVE-2026-80325",
+    "section": "security",
+    "date": "2026-12-07"
+  },
+  {
+    "id": "CVE-2026-80326",
+    "section": "security",
+    "date": "2026-12-07"
+  },
+  {
+    "id": "hn:50783316",
+    "section": "ai",
+    "date": "2026-12-07"
+  },
+  {
+    "id": "hn:50783703",
+    "section": "ai",
+    "date": "2026-12-07"
+  },
+  {
+    "id": "hn:50784883",
+    "section": "ai",
+    "date": "2026-12-07"
+  },
+  {
+    "id": "hn:50787397",
+    "section": "ai",
+    "date": "2026-12-07"
+  },
+  {
+    "id": "hn:50788769",
+    "section": "ai",
+    "date": "2026-12-07"
+  },
+  {
+    "id": "lukasz-madon/awesome-remote-job",
+    "section": "trending",
+    "date": "2026-12-07"
+  },
+  {
+    "id": "magnitudedev/magnitude",
+    "section": "trending",
+    "date": "2026-12-07"
+  },
+  {
+    "id": "Niko1221/Strata",
+    "section": "trending",
+    "date": "2026-12-07"
+  },
+  {
+    "id": "RinDig/icm-architect",
+    "section": "trending",
+    "date": "2026-12-07"
+  },
+  {
+    "id": "thesysdev/openui",
+    "section": "trending",
+    "date": "2026-12-07"
+  },
+  {
+    "id": "verse:Matthew 6:33",
+    "section": "verse",
+    "date": "2026-12-07"
+  }
+]
