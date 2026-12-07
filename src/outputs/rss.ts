@@ -23,12 +23,12 @@ export function upsertHistory(h: HistoryEntry[], entry: HistoryEntry, keep = KEE
   return [entry, ...h.filter((e) => e.date !== entry.date)].sort((a, b) => b.date.localeCompare(a.date)).slice(0, keep);
 }
 
-/** RFC 822 date at the digest's 06:47 Manila send time. */
+/** RFC 822 date at the digest's 05:47 Manila send time. */
 export function pubDate(date: string): string {
   const d = new Date(`${date}T00:00:00Z`);
   const wd = d.toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short" });
   const mon = d.toLocaleDateString("en-US", { timeZone: "UTC", month: "short" });
-  return `${wd}, ${date.slice(8, 10)} ${mon} ${date.slice(0, 4)} 06:47:00 +0800`;
+  return `${wd}, ${date.slice(8, 10)} ${mon} ${date.slice(0, 4)} 05:47:00 +0800`;
 }
 
 export function renderFeed(h: HistoryEntry[], siteUrl: string): string {

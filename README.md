@@ -1,6 +1,6 @@
 # Dev Dispatch
 
-A daily morning digest for developers, posted to a Discord channel and published as an RSS feed. It runs on GitHub Actions at 06:47 Philippine time (22:47 UTC). GitHub often starts scheduled runs hours late, so an optional Mac agent (below) starts the run on time, or as soon as the Mac is back on.
+A daily morning digest for developers, posted to a Discord channel and published as an RSS feed. It runs on GitHub Actions at 05:47 Philippine time (21:47 UTC). GitHub often starts scheduled runs hours late, so an optional Mac agent (below) starts the run on time, or as soon as the Mac is back on.
 
 ## Sections
 
@@ -71,9 +71,9 @@ gh workflow run dispatch.yml -f force=true
 
 ## Mac catch-up agent
 
-`scripts/mac/catchup.sh` starts today's run with `gh workflow run` once it is past 06:47 and no run has succeeded today. A launchd agent calls it at 06:47, at login and every 30 minutes, so:
+`scripts/mac/catchup.sh` starts today's run with `gh workflow run` once it is past 05:47 and no run has succeeded today. A launchd agent calls it at 05:47, at login and every 30 minutes, so:
 
-- Mac awake at 06:47: the digest goes out at 06:47.
+- Mac awake at 05:47: the digest goes out at 05:47.
 - Mac asleep: launchd runs the job on wake.
 - Mac off: the job runs at login; without network yet, the next 30-minute check retries.
 

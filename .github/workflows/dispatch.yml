@@ -2,7 +2,7 @@ name: dispatch
 
 on:
   schedule:
-    - cron: "47 22 * * *" # 06:47 Asia/Manila
+    - cron: "47 21 * * *" # 05:47 Asia/Manila
   workflow_dispatch:
     inputs:
       force:

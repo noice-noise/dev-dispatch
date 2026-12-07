@@ -28,9 +28,9 @@ cat >"$PLIST" <<PLIST
   <array><string>/bin/bash</string><string>$SCRIPT</string></array>
   <key>EnvironmentVariables</key>
   <dict><key>PATH</key><string>$GH_DIR:/usr/bin:/bin</string></dict>
-  <!-- 06:47 local; if the Mac is asleep then, launchd runs it on wake. -->
+  <!-- 05:47 local; if the Mac is asleep then, launchd runs it on wake. -->
   <key>StartCalendarInterval</key>
-  <dict><key>Hour</key><integer>6</integer><key>Minute</key><integer>47</integer></dict>
+  <dict><key>Hour</key><integer>5</integer><key>Minute</key><integer>47</integer></dict>
   <!-- At login (covers a Mac that was off) and every 30 minutes (covers no network yet). -->
   <key>RunAtLoad</key><true/>
   <key>StartInterval</key><integer>1800</integer>

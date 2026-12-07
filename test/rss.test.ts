@@ -49,7 +49,7 @@ test("renderFeed: one item per history entry with date guid and +0800 pubDate", 
   assert.ok(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>'));
   assert.equal((xml.match(/<item>/g) ?? []).length, 2);
   assert.ok(xml.includes('<guid isPermaLink="false">dev-dispatch-2026-12-03</guid>'));
-  assert.ok(xml.includes("<pubDate>Thu, 03 Dec 2026 06:47:00 +0800</pubDate>"));
+  assert.ok(xml.includes("<pubDate>Thu, 03 Dec 2026 05:47:00 +0800</pubDate>"));
   assert.ok(xml.includes("<title>Dev Dispatch · 2026-12-03</title>"));
   assert.ok(xml.includes(`<link>${SITE}</link>`));
 });
