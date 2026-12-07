@@ -1,6 +1,6 @@
 # Dev Dispatch
 
-A daily morning digest for developers, posted to a Discord channel and published as an RSS feed. It runs on GitHub Actions at 06:47 Philippine time (22:47 UTC), so no machine has to stay on.
+A daily morning digest for developers, posted to a Discord channel and published as an RSS feed. It runs on GitHub Actions at 06:47 Philippine time (22:47 UTC). GitHub often starts scheduled runs hours late, so an optional Mac agent (below) starts the run on time, or as soon as the Mac is back on.
 
 ## Sections
 
@@ -61,4 +61,28 @@ The feed is served at `https://<owner>.github.io/dev-dispatch/feed.xml`.
 2. Post to Discord.
 3. Only if the post succeeded: update `state/seen.json`, `state/history.json` and `docs/feed.xml`, and commit them.
 
-If the post fails, nothing is committed and the run fails, so GitHub emails the repo owner. Re-running on the same day reposts the same digest and replaces that day's RSS item.
+If the post fails, nothing is committed and the run fails, so GitHub emails the repo owner.
+
+A run on a day that is already posted does nothing, so a late scheduled run after an on-time one never posts twice. To repost on purpose (same digest, same RSS item), force it:
+
+```bash
+gh workflow run dispatch.yml -f force=true
+```
+
+## Mac catch-up agent
+
+`scripts/mac/catchup.sh` starts today's run with `gh workflow run` once it is past 06:47 and no run has succeeded today. A launchd agent calls it at 06:47, at login and every 30 minutes, so:
+
+- Mac awake at 06:47: the digest goes out at 06:47.
+- Mac asleep: launchd runs the job on wake.
+- Mac off: the job runs at login; without network yet, the next 30-minute check retries.
+
+It stops after 3 failed runs in a day. Once a run has succeeded it remembers that in `~/Library/Caches/dev-dispatch/done` and makes no more API calls that day. GitHub's own schedule stays on as a backup for days the Mac stays off.
+
+Install (uses your existing `gh` login, no new token):
+
+```bash
+scripts/mac/install.sh
+```
+
+Log: `~/Library/Logs/dev-dispatch-catchup.log`. Remove with `scripts/mac/install.sh --uninstall`.
