@@ -75,8 +75,63 @@
     "date": "2026-12-07"
   },
   {
-    "id": "verse:Matthew 6:33",
+    "id": "bitcoin/bitcoin",
+    "section": "trending",
+    "date": "2026-12-08"
+  },
+  {
+    "id": "BitterSecurity/Decepticon",
+    "section": "trending",
+    "date": "2026-12-08"
+  },
+  {
+    "id": "CVE-2026-145693",
+    "section": "security",
+    "date": "2026-12-08"
+  },
+  {
+    "id": "CVE-2026-87887",
+    "section": "security",
+    "date": "2026-12-08"
+  },
+  {
+    "id": "hn:50790538",
+    "section": "ai",
+    "date": "2026-12-08"
+  },
+  {
+    "id": "hn:50792109",
+    "section": "ai",
+    "date": "2026-12-08"
+  },
+  {
+    "id": "hn:50792703",
+    "section": "ai",
+    "date": "2026-12-08"
+  },
+  {
+    "id": "hn:50798847",
+    "section": "ai",
+    "date": "2026-12-08"
+  },
+  {
+    "id": "Infisical/infisical",
+    "section": "trending",
+    "date": "2026-12-08"
+  },
+  {
+    "id": "tt-a1i/archify",
+    "section": "trending",
+    "date": "2026-12-08"
+  },
+  {
+    "id": "unslothai/unsloth",
+    "section": "trending",
+    "date": "2026-12-08"
+  },
+  {
+    "id": "verse:Matthew 11:28",
     "section": "verse",
-    "date": "2026-12-07"
+    "date": "2026-12-08"
   }
 ]
