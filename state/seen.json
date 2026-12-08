@@ -130,8 +130,58 @@
     "date": "2026-12-08"
   },
   {
-    "id": "verse:Matthew 11:28",
+    "id": "andrewyng/openworker",
+    "section": "trending",
+    "date": "2026-12-09"
+  },
+  {
+    "id": "ChromeDevTools/chrome-devtools-mcp",
+    "section": "trending",
+    "date": "2026-12-09"
+  },
+  {
+    "id": "hn:50803387",
+    "section": "ai",
+    "date": "2026-12-09"
+  },
+  {
+    "id": "hn:50806994",
+    "section": "ai",
+    "date": "2026-12-09"
+  },
+  {
+    "id": "hn:50809071",
+    "section": "ai",
+    "date": "2026-12-09"
+  },
+  {
+    "id": "hn:50810899",
+    "section": "ai",
+    "date": "2026-12-09"
+  },
+  {
+    "id": "hn:50812001",
+    "section": "ai",
+    "date": "2026-12-09"
+  },
+  {
+    "id": "jackwener/OpenCLI",
+    "section": "trending",
+    "date": "2026-12-09"
+  },
+  {
+    "id": "jesdga95/basalt",
+    "section": "trending",
+    "date": "2026-12-09"
+  },
+  {
+    "id": "ruvnet/ruflo",
+    "section": "trending",
+    "date": "2026-12-09"
+  },
+  {
+    "id": "verse:Romans 12:2",
     "section": "verse",
-    "date": "2026-12-08"
+    "date": "2026-12-09"
   }
 ]
