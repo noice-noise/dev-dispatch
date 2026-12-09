@@ -180,8 +180,83 @@
     "date": "2026-12-09"
   },
   {
-    "id": "verse:Romans 12:2",
+    "id": "CVE-2026-126837",
+    "section": "security",
+    "date": "2026-12-10"
+  },
+  {
+    "id": "CVE-2026-135499",
+    "section": "security",
+    "date": "2026-12-10"
+  },
+  {
+    "id": "CVE-2026-147791",
+    "section": "security",
+    "date": "2026-12-10"
+  },
+  {
+    "id": "CVE-2026-23871",
+    "section": "security",
+    "date": "2026-12-10"
+  },
+  {
+    "id": "CVE-2026-52910",
+    "section": "security",
+    "date": "2026-12-10"
+  },
+  {
+    "id": "ethanplusai/sellbird",
+    "section": "trending",
+    "date": "2026-12-10"
+  },
+  {
+    "id": "hindsightai/hindsight",
+    "section": "trending",
+    "date": "2026-12-10"
+  },
+  {
+    "id": "hn:50822944",
+    "section": "ai",
+    "date": "2026-12-10"
+  },
+  {
+    "id": "hn:50823377",
+    "section": "ai",
+    "date": "2026-12-10"
+  },
+  {
+    "id": "hn:50825328",
+    "section": "ai",
+    "date": "2026-12-10"
+  },
+  {
+    "id": "hn:50826435",
+    "section": "ai",
+    "date": "2026-12-10"
+  },
+  {
+    "id": "hn:50826766",
+    "section": "ai",
+    "date": "2026-12-10"
+  },
+  {
+    "id": "langbot-app/LangBot",
+    "section": "trending",
+    "date": "2026-12-10"
+  },
+  {
+    "id": "PurpleDoubleD/locally-uncensored",
+    "section": "trending",
+    "date": "2026-12-10"
+  },
+  {
+    "id": "verse:2 Timothy 1:7",
     "section": "verse",
-    "date": "2026-12-09"
+    "date": "2026-12-10"
+  },
+  {
+    "id": "XiaomingX/ai-money-maker-handbook",
+    "section": "trending",
+    "date": "2026-12-10"
   }
 ]
