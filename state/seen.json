@@ -250,13 +250,88 @@
     "date": "2026-12-10"
   },
   {
-    "id": "verse:2 Timothy 1:7",
-    "section": "verse",
-    "date": "2026-12-10"
-  },
-  {
     "id": "XiaomingX/ai-money-maker-handbook",
     "section": "trending",
     "date": "2026-12-10"
+  },
+  {
+    "id": "CVE-2026-0342",
+    "section": "security",
+    "date": "2026-12-11"
+  },
+  {
+    "id": "CVE-2026-105519",
+    "section": "security",
+    "date": "2026-12-11"
+  },
+  {
+    "id": "CVE-2026-136858",
+    "section": "security",
+    "date": "2026-12-11"
+  },
+  {
+    "id": "CVE-2026-147577",
+    "section": "security",
+    "date": "2026-12-11"
+  },
+  {
+    "id": "CVE-2026-147792",
+    "section": "security",
+    "date": "2026-12-11"
+  },
+  {
+    "id": "elastic/elasticsearch",
+    "section": "trending",
+    "date": "2026-12-11"
+  },
+  {
+    "id": "hn:50832741",
+    "section": "ai",
+    "date": "2026-12-11"
+  },
+  {
+    "id": "hn:50833479",
+    "section": "ai",
+    "date": "2026-12-11"
+  },
+  {
+    "id": "hn:50837516",
+    "section": "ai",
+    "date": "2026-12-11"
+  },
+  {
+    "id": "hn:50841026",
+    "section": "ai",
+    "date": "2026-12-11"
+  },
+  {
+    "id": "hn:50842707",
+    "section": "ai",
+    "date": "2026-12-11"
+  },
+  {
+    "id": "koala73/worldmonitor",
+    "section": "trending",
+    "date": "2026-12-11"
+  },
+  {
+    "id": "mksglu/context-mode",
+    "section": "trending",
+    "date": "2026-12-11"
+  },
+  {
+    "id": "NousResearch/hermes-agent",
+    "section": "trending",
+    "date": "2026-12-11"
+  },
+  {
+    "id": "verse:Psalm 46:1",
+    "section": "verse",
+    "date": "2026-12-11"
+  },
+  {
+    "id": "zed-industries/gpui",
+    "section": "trending",
+    "date": "2026-12-11"
   }
 ]
