@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fetchHolidays, nagerUrl, nextHoliday, parseNager, type Holiday } from "../src/sources/living/holidays.ts";
@@ -71,4 +71,10 @@ test("fetchHolidays: a missing next-year list in December keeps this year's holi
 
 test("fetchHolidays: this year's list failing still fails the source", async () => {
   await assert.rejects(fetchHolidays(stubFetch({ "date.nager.at": 500 }), "2026-12-20", "/nonexistent/local.json"));
+});
+
+test("config/local-holidays.json: valid dates, names, and the Lapu-Lapu and Cebu days", () => {
+  const local = JSON.parse(readFileSync(new URL("../config/local-holidays.json", import.meta.url), "utf8")) as Holiday[];
+  assert.ok(local.every((h) => /^(\d{4}-)?\d{2}-\d{2}$/.test(h.date) && h.name.trim()));
+  assert.deepEqual(local.map((h) => h.date).sort(), ["04-27", "06-17", "08-06"]);
 });
