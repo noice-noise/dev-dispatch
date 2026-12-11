@@ -97,3 +97,16 @@ test("renderDiscord never cuts a long verse", () => {
   const d: Digest = { ...digest, sections: [{ section: "verse", status: "ok", items: [item("verse", "2 Corinthians 12:9", text, "https://bg/x")] }] };
   assert.ok(renderDiscord(d).embeds[0].description.endsWith('upon me."'));
 });
+
+test("renderDiscord: an ESV verse is labeled and carries the Crossway notice; KJV is labeled without one", () => {
+  const verse = (version: "ESV" | "KJV"): Digest => ({
+    date: "2026-12-03",
+    sections: [{ section: "verse", status: "ok", items: [{ id: "v", section: "verse", title: "John 3:16", context: "ESV PLACEHOLDER TEXT", url: "https://www.esv.org/John+3:16/", version }] }],
+  });
+  const [esv] = renderDiscord(verse("ESV")).embeds;
+  assert.equal(esv.description, '[John 3:16 (ESV)](https://www.esv.org/John+3:16/) "ESV PLACEHOLDER TEXT"');
+  assert.equal(esv.footer?.text, "Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.");
+  const [kjv] = renderDiscord(verse("KJV")).embeds;
+  assert.ok(kjv.description.startsWith("[John 3:16 (KJV)]"));
+  assert.equal(kjv.footer, undefined);
+});

@@ -73,3 +73,12 @@ test("renderIndex has an anchor per day and links the feed", () => {
   assert.ok(html.includes('<link rel="alternate" type="application/rss+xml" title="Dev Dispatch" href="feed.xml">'));
   assert.ok(html.indexOf("2026-12-03") < html.indexOf("2026-12-02"));
 });
+
+test("renderDigestHtml: the verse is a labeled link with no text, for any version", () => {
+  const html = renderDigestHtml({
+    date: "2026-12-03",
+    sections: [{ section: "verse", status: "ok", items: [{ id: "v", section: "verse", title: "John 3:16", context: "ESV PLACEHOLDER TEXT", url: "https://www.esv.org/John+3:16/", version: "ESV" }] }],
+  });
+  assert.ok(html.includes('<a href="https://www.esv.org/John+3:16/">John 3:16 (ESV)</a>'));
+  assert.ok(!html.includes("ESV PLACEHOLDER TEXT"));
+});

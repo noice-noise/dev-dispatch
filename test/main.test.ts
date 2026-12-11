@@ -165,3 +165,20 @@ test("the Cost of Living section posts between trending and verse", async () => 
   assert.deepEqual(body.embeds.map((e) => e.title), ["🔴 Security", "🤖 AI", "⭐ GitHub Trending", "💸 Cost of Living", "📖 Verse of the Day"]);
   assert.ok(body.embeds[3].description.includes("₱/US$ 64.06"));
 });
+
+test("with an ESV key the verse text reaches Discord only, never the repo files or the dry-run log", async () => {
+  const esv = { "api.esv.org": () => Response.json({ passages: ["ESV PLACEHOLDER TEXT"] }) };
+  const root = makeRoot();
+  const calls: Parameters<typeof stubFetch>[1] = [];
+  const { o } = opts(root, ok204, { fetchFn: stubFetch({ ...sources, ...esv, "discord.com": ok204 }, calls) });
+  o.env = { ...o.env, ESV_API_KEY: "k" };
+  assert.equal(await run(o), 0);
+  assert.ok(posts(calls!)[0].body!.includes("ESV PLACEHOLDER TEXT"));
+  for (const f of ["state/history.json", "docs/feed.xml", "docs/index.html"]) assert.ok(!read(root, f).includes("ESV PLACEHOLDER TEXT"), f);
+
+  const dry = opts(makeRoot(), ok204, { dryRun: true, fetchFn: stubFetch({ ...sources, ...esv }) });
+  dry.o.env = { ...dry.o.env, ESV_API_KEY: "k" };
+  assert.equal(await run(dry.o), 0);
+  assert.ok(dry.logs.join("\n").includes("(ESV text hidden in dry run)"));
+  assert.ok(!dry.logs.join("\n").includes("ESV PLACEHOLDER TEXT"));
+});

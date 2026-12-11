@@ -1,6 +1,6 @@
 # Dev Dispatch
 
-A daily morning digest for developers, posted to a Discord channel and published as an RSS feed. It runs on GitHub Actions at 05:47 Philippine time (21:47 UTC). GitHub often starts scheduled runs hours late, so an optional Mac agent (below) starts the run on time, or as soon as the Mac is back on.
+A daily morning digest for developers (plus cost-of-living news for Mactan, Cebu), posted to a Discord channel and published as an RSS feed. It runs on GitHub Actions at 05:47 Philippine time (21:47 UTC). GitHub often starts scheduled runs hours late, so an optional Mac agent (below) starts the run on time, or as soon as the Mac is back on.
 
 ## Sections
 
@@ -9,9 +9,10 @@ A daily morning digest for developers, posted to a Discord channel and published
 | 🔴 Security | [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog), [GitHub Advisory Database](https://github.com/advisories), [NVD](https://nvd.nist.gov/) | Up to 2 new KEV entries (last 7 days, any vendor), then critical npm advisories for allowlisted packages or products, then NVD CVEs with CVSS 9.0+ that name an allowlisted product. Leftover KEV entries fill any empty slots or show on a later day |
 | 🤖 AI | [Hacker News](https://news.ycombinator.com/) via the Algolia API | Stories from the last 24 hours with 50+ points whose title names an AI keyword |
 | ⭐ GitHub Trending | [github.com/trending](https://github.com/trending) | Top repos by stars gained today |
-| 📖 Verse of the Day | `data/verses.json` (KJV) | One verse, rotating by day of year |
+| 💸 Cost of Living | [Frankfurter](https://frankfurter.dev/) (ECB rates), [Nager.Date](https://date.nager.at/), [MECO](https://mecomactan.com/), and the GMA Money, Inquirer Business, Philstar Business, The Freeman and Cebu Daily News feeds | ₱ per US$ every day; next week's fuel adjustment per product once the news reports it; the next holiday within 14 days; new MECO outage notices; then up to 5 headlines, one per topic (fuel, power, weather and suspensions, inflation and BSP, LPG, food, water) from the last 24 hours. Power, weather and water headlines only count from a Cebu outlet or when they name Cebu, Mactan, Lapu-Lapu or the Visayas |
+| 📖 Verse of the Day | [ESV API](https://api.esv.org/) when `ESV_API_KEY` is set, else `data/verses.json` (KJV) | One verse, rotating by day of year |
 
-Each section shows at most 5 items. An item shown once stays hidden for 30 days (7 days for trending repos). A source that fails or times out shows "Unavailable today" and the rest of the digest still posts.
+Each section shows at most 5 items (the Cost of Living section adds its fixed lines on top). An item shown once stays hidden for 30 days (7 days for trending repos). A source that fails or times out shows "Unavailable today" and the rest of the digest still posts.
 
 ## Run locally
 
@@ -24,6 +25,26 @@ node src/main.ts --dry-run
 ```
 
 A dry run prints the Discord payload and writes `docs/feed.xml`. It posts nothing and leaves `state/` alone.
+
+## Local holidays
+
+Nager.Date carries the national holidays only. Add Cebu or Lapu-Lapu City dates to `config/local-holidays.json`:
+
+```json
+[{ "date": "04-27", "name": "Kadaugan sa Mactan" }]
+```
+
+`MM-DD` repeats every year; `YYYY-MM-DD` is a single day. Check each date against the current proclamation.
+
+## ESV verse
+
+The verse is ESV when the repository secret `ESV_API_KEY` is set, and KJV otherwise or whenever the ESV API fails. Get a key by creating an application at [api.esv.org](https://api.esv.org/account/create-application/) (approval can take a few weeks), then:
+
+```bash
+pbpaste | gh secret set ESV_API_KEY
+```
+
+ESV text goes to Discord only, with Crossway's copyright notice in the embed footer. It is never written to `state/`, `docs/` or any other file in this repo: Crossway's terms bar ESV text from AI processing, and this repo is maintained with AI tools. The RSS feed and archive page show the verse as a labeled link. Do not put this repo under a Creative Commons license; the ESV terms forbid ESV text in CC-licensed works.
 
 ## Allowlist
 

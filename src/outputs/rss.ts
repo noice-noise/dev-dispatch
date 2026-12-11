@@ -6,7 +6,11 @@ const KEEP = 30;
 export const escapeXml = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
-const li = (i: Item) => `<li><a href="${escapeXml(i.url)}">${escapeXml(i.title)}</a>${i.context ? ` · ${escapeXml(i.context)}` : ""}</li>`;
+/** Verse text never goes into the repo (ESV terms bar AI access), so the archive shows a labeled link only. */
+const li = (i: Item) =>
+  i.section === "verse"
+    ? `<li><a href="${escapeXml(i.url)}">${escapeXml(i.version ? `${i.title} (${i.version})` : i.title)}</a></li>`
+    : `<li><a href="${escapeXml(i.url)}">${escapeXml(i.title)}</a>${i.context ? ` · ${escapeXml(i.context)}` : ""}</li>`;
 const STATUS = { empty: "Nothing new today.", unavailable: "Unavailable today." } as const;
 
 export function renderDigestHtml(d: Digest): string {

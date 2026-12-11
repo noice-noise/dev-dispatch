@@ -21,7 +21,7 @@ export interface RunOptions {
   /** Post again even if today's digest is already in history. */
   force?: boolean;
   fetchFn: FetchFn;
-  env: { DISCORD_WEBHOOK_URL?: string; GITHUB_TOKEN?: string; SITE_URL?: string };
+  env: { DISCORD_WEBHOOK_URL?: string; GITHUB_TOKEN?: string; SITE_URL?: string; ESV_API_KEY?: string };
   log: (s: string) => void;
 }
 
@@ -69,7 +69,7 @@ export async function run(opts: RunOptions): Promise<number> {
       ai: () => fetchAi(fetchFn, now),
       trending: () => fetchTrending(fetchFn),
       living: () => fetchLiving(fetchFn, now, today, paths.localHolidays),
-      verse: () => fetchVerse(today, paths.verses),
+      verse: () => fetchVerse(today, { fetchFn, key: env.ESV_API_KEY, path: paths.verses, onFallback: (r) => log(`ESV unavailable, KJV shown: ${r}`) }),
     },
     seen,
     today,
@@ -88,7 +88,8 @@ export async function run(opts: RunOptions): Promise<number> {
   const feed = renderFeed(nextHistory, env.SITE_URL || DEFAULT_SITE_URL);
 
   if (opts.dryRun) {
-    log(JSON.stringify(payload, null, 2));
+    const hidden = { ...digest, sections: digest.sections.map((s) => ({ ...s, items: s.items.map((i) => (i.version === "ESV" ? { ...i, context: "(ESV text hidden in dry run)" } : i)) })) };
+    log(JSON.stringify(renderDiscord(hidden), null, 2));
     write(paths.feed, feed);
     write(paths.index, renderIndex(nextHistory));
     log(`dry run: wrote ${paths.feed}, posted nothing, state unchanged`);
@@ -127,6 +128,7 @@ if (import.meta.main) {
       DISCORD_WEBHOOK_URL: process.env.DISCORD_WEBHOOK_URL,
       GITHUB_TOKEN: process.env.GITHUB_TOKEN,
       SITE_URL: process.env.SITE_URL,
+      ESV_API_KEY: process.env.ESV_API_KEY,
     },
     log: (s) => console.log(s),
   });

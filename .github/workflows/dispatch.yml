@@ -45,6 +45,7 @@ jobs:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           GITHUB_TOKEN: ${{ github.token }}
           FORCE: ${{ inputs.force }}
+          ESV_API_KEY: ${{ secrets.ESV_API_KEY }}
 
       - name: Commit state and feed
         run: |
