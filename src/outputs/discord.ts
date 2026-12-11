@@ -1,3 +1,4 @@
+import { dayLabel } from "../date.ts";
 import type { Digest, FetchFn, Item, SectionId, SectionResult } from "../types.ts";
 
 export interface DiscordEmbed {
@@ -41,9 +42,7 @@ function describe(s: SectionResult, titleMax: number, contextMax: number): strin
   return cut(s.items.map((i) => line(i, titleMax, contextMax)).join("\n"), MAX_DESCRIPTION);
 }
 
-export function headerDate(date: string): string {
-  return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short", month: "short", day: "numeric" });
-}
+export const headerDate = dayLabel;
 
 const size = (p: DiscordPayload) => p.content.length + p.embeds.reduce((n, e) => n + e.title.length + e.description.length, 0);
 

@@ -27,3 +27,8 @@ export function dayOfYear(date: string): number {
 export function daysBetween(a: string, b: string): number {
   return Math.round((utcMs(b) - utcMs(a)) / MS_PER_DAY);
 }
+
+/** "Thu, Dec 24" for a YYYY-MM-DD date. */
+export function dayLabel(date: string): string {
+  return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short", month: "short", day: "numeric" });
+}
