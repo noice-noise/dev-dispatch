@@ -270,6 +270,11 @@
     "date": "2026-12-11"
   },
   {
+    "id": "CVE-2026-139933",
+    "section": "security",
+    "date": "2026-12-11"
+  },
+  {
     "id": "CVE-2026-147577",
     "section": "security",
     "date": "2026-12-11"
@@ -295,6 +300,11 @@
     "date": "2026-12-11"
   },
   {
+    "id": "hn:50835309",
+    "section": "ai",
+    "date": "2026-12-11"
+  },
+  {
     "id": "hn:50837516",
     "section": "ai",
     "date": "2026-12-11"
@@ -315,8 +325,28 @@
     "date": "2026-12-11"
   },
   {
+    "id": "meco:https://mecomactan.com/2026/12/08/december-08-2026-outage-notices/",
+    "section": "living",
+    "date": "2026-12-11"
+  },
+  {
     "id": "mksglu/context-mode",
     "section": "trending",
+    "date": "2026-12-11"
+  },
+  {
+    "id": "news:https://business.inquirer.net/625799/sm-group-sees-tough-2027-as-inflation-rises-peso-weakens",
+    "section": "living",
+    "date": "2026-12-11"
+  },
+  {
+    "id": "news:https://cebudailynews.inquirer.net/793028/pagasa-scattered-rains-across-visayas-heat-index-to-reach-42c-friday",
+    "section": "living",
+    "date": "2026-12-11"
+  },
+  {
+    "id": "news:https://www.gmanetwork.com/news/money/economy/1012202/ph-rice-imports-may-rise-to-6-million-mt-in-2026-amid-el-ni-o-da/story/",
+    "section": "living",
     "date": "2026-12-11"
   },
   {
