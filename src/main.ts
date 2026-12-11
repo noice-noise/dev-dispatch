@@ -7,6 +7,7 @@ import { buildDigest, networkFailed } from "./digest.ts";
 import { postDiscord, renderDiscord } from "./outputs/discord.ts";
 import { renderDigestHtml, renderFeed, renderIndex, upsertHistory } from "./outputs/rss.ts";
 import { fetchAi } from "./sources/hn.ts";
+import { fetchLiving } from "./sources/living/index.ts";
 import { fetchSecurity } from "./sources/security.ts";
 import { fetchTrending } from "./sources/trending.ts";
 import { fetchVerse } from "./sources/verse.ts";
@@ -47,6 +48,7 @@ export async function run(opts: RunOptions): Promise<number> {
   const paths = {
     allowlist: join(root, "config/allowlist.json"),
     verses: join(root, "data/verses.json"),
+    localHolidays: join(root, "config/local-holidays.json"),
     seen: join(root, "state/seen.json"),
     history: join(root, "state/history.json"),
     feed: join(root, "docs/feed.xml"),
@@ -66,9 +68,7 @@ export async function run(opts: RunOptions): Promise<number> {
       security: () => fetchSecurity(fetchFn, now, allow, env.GITHUB_TOKEN),
       ai: () => fetchAi(fetchFn, now),
       trending: () => fetchTrending(fetchFn),
-      living: async () => {
-        throw new Error("not wired yet"); // replaced in Task 6
-      },
+      living: () => fetchLiving(fetchFn, now, today, paths.localHolidays),
       verse: () => fetchVerse(today, paths.verses),
     },
     seen,

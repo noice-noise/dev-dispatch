@@ -65,7 +65,7 @@ test("effectiveDate: no date words gives null", () => {
   assert.equal(effectiveDate("Oil prices climb on supply fears", FRI_DEC_11), null);
 });
 
-test("fuelLine: newest article with amounts and an upcoming date builds the line; both fuel articles are used", () => {
+test("fuelLine: newest article leads, same-date articles fill in other products; both are used", () => {
   const { line, used } = fuelLine(
     [
       art(INQ_TITLE, INQ_SUMMARY, new Date("2026-12-11T02:13:00Z"), "https://inq/diesel", "Inquirer"),
@@ -77,8 +77,8 @@ test("fuelLine: newest article with amounts and an upcoming date builds the line
     id: "fuel",
     section: "living",
     sticky: true,
-    title: "⛽ Tue, Dec 15: diesel −up to ₱3.50/L",
-    context: "Inquirer",
+    title: "⛽ Tue, Dec 15: gasoline +up to ₱0.40/L, diesel −up to ₱3.50/L",
+    context: "Inquirer, GMA",
     url: "https://inq/diesel",
   });
   assert.deepEqual([...used].sort(), ["https://gma/fuel", "https://inq/diesel"]);

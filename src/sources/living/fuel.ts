@@ -73,24 +73,35 @@ export function effectiveDate(text: string, published: Date): string | null {
 }
 
 /**
- * The fuel line from articles the caller already classified as fuel. `used` holds the links of every
+ * The fuel line from articles the caller already classified as fuel. The newest article sets the date and
+ * link; older articles for the same date fill in products it does not name. `used` holds the links of every
  * article the line covers (amounts parsed, adjustment not yet past) so they do not repeat as headlines.
  */
 export function fuelLine(articles: { item: FeedItem; outlet: string }[], today: string): { line: Item | null; used: Set<string> } {
   const used = new Set<string>();
-  let line: Item | null = null;
   const recent = articles
     .filter((a) => a.item.published && daysBetween(digestDate(a.item.published), today) <= MAX_AGE_DAYS)
     .sort((a, b) => b.item.published!.getTime() - a.item.published!.getTime());
+  let lead: { when: string; link: string } | null = null;
+  const byProduct = new Map<Product, FuelChange>();
+  const outlets: string[] = [];
   for (const { item, outlet } of recent) {
     const text = `${item.title}. ${item.summary}`;
     const changes = parseFuel(text);
     const when = effectiveDate(text, item.published!);
     if (!changes.length || !when || when < today) continue;
     used.add(item.link);
-    if (line) continue;
-    const parts = PRODUCTS.flatMap((p) => changes.filter((c) => c.product === p)).map((c) => `${c.product} ${c.sign}${c.amount}/L`);
-    line = { id: "fuel", section: "living", sticky: true, title: `⛽ ${dayLabel(when)}: ${parts.join(", ")}`, context: outlet, url: item.link };
+    lead ??= { when, link: item.link };
+    if (when !== lead.when) continue;
+    let added = false;
+    for (const c of changes) if (!byProduct.has(c.product)) byProduct.set(c.product, c), (added = true);
+    if (added && !outlets.includes(outlet)) outlets.push(outlet);
   }
+  if (!lead) return { line: null, used };
+  const parts = PRODUCTS.filter((p) => byProduct.has(p)).map((p) => {
+    const c = byProduct.get(p)!;
+    return `${p} ${c.sign}${c.amount}/L`;
+  });
+  const line: Item = { id: "fuel", section: "living", sticky: true, title: `⛽ ${dayLabel(lead.when)}: ${parts.join(", ")}`, context: outlets.join(", "), url: lead.link };
   return { line, used };
 }

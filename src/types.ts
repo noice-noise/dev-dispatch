@@ -12,6 +12,8 @@ export interface Item {
   source?: "kev" | "ghsa" | "nvd";
   /** Rebuilt every run (peso, fuel, holiday lines): skips the seen check and is never recorded. */
   sticky?: boolean;
+  /** Cost-of-living headline topic; the digest keeps one headline per topic. */
+  topic?: string;
   /** Bible version of a verse item. */
   version?: "ESV" | "KJV";
 }

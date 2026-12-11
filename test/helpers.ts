@@ -27,3 +27,14 @@ export function stubFetch(
     return Response.json(value);
   }) as FetchFn;
 }
+
+/** Routes for every Cost of Living source, served from the living fixtures. */
+export const livingRoutes = {
+  "api.frankfurter.dev": fixture("living/fx.json"),
+  "date.nager.at": (u: string) => Response.json(u.includes("/2027/") ? [] : fixture("living/nager-2026.json")),
+  "mecomactan.com": fixtureText("living/meco.xml"),
+  "www.philstar.com": (u: string) => new Response(fixtureText(u.includes("the-freeman") ? "living/freeman.xml" : "living/philstar.xml")),
+  "cebudailynews.inquirer.net": fixtureText("living/cdn.xml"),
+  "data.gmanetwork.com": fixtureText("living/gma.xml"),
+  "business.inquirer.net": fixtureText("living/inquirer.xml"),
+};

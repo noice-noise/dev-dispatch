@@ -4,7 +4,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { run, type RunOptions } from "../src/main.ts";
-import { fixture, fixtureText, stubFetch } from "./helpers.ts";
+import { fixture, fixtureText, livingRoutes, stubFetch } from "./helpers.ts";
 
 const NOW = new Date("2026-12-02T22:47:00Z");
 const HOOK = "https://discord.com/api/webhooks/1/SECRET-TOKEN";
@@ -26,6 +26,7 @@ const sources = {
   "services.nvd.nist.gov": fixture("nvd.json"),
   "hn.algolia.com": fixture("hn.json"),
   "github.com": fixtureText("trending.html"),
+  ...livingRoutes,
 };
 
 function opts(root: string, discord: unknown, over: Partial<RunOptions> = {}) {
@@ -154,4 +155,13 @@ test("KEV takes at most 2 slots; stack items get the rest, leftover KEV shows th
   assert.ok(sec1.includes("CVE-2026-990001"), sec1);
   const sec2 = await day(new Date("2026-12-03T22:47:00Z"));
   assert.ok(sec2.includes("CVE-2026-000002") && sec2.includes("CVE-2026-000003"), sec2);
+});
+
+test("the Cost of Living section posts between trending and verse", async () => {
+  const root = makeRoot();
+  const { o, calls } = opts(root, ok204);
+  assert.equal(await run(o), 0);
+  const body = JSON.parse(posts(calls)[0].body!) as { embeds: { title: string; description: string }[] };
+  assert.deepEqual(body.embeds.map((e) => e.title), ["🔴 Security", "🤖 AI", "⭐ GitHub Trending", "💸 Cost of Living", "📖 Verse of the Day"]);
+  assert.ok(body.embeds[3].description.includes("₱/US$ 64.06"));
 });

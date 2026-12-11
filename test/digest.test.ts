@@ -92,3 +92,15 @@ test("security: seen KEV entries free their slots for the next KEV entries", asy
   const d = await buildDigest(sources({ security: ok([...kev, ...stack]) }), seen, TODAY);
   assert.deepEqual(d.sections[0].items.map((i) => i.id), ["kev-security-2", "kev-security-3", "nvd-security-0", "nvd-security-1", "nvd-security-2"]);
 });
+
+test("living: sticky lines first, then at most one headline per topic and 5 in all", async () => {
+  const h = (id: string, topic: string): Item => ({ id, section: "living", title: id, context: "", url: "https://x", topic });
+  const living: Item[] = [
+    { id: "fx", section: "living", title: "fx", context: "", url: "https://x", sticky: true },
+    { id: "meco:a", section: "living", title: "meco", context: "", url: "https://x" },
+    h("w1", "weather"), h("w2", "weather"), h("i1", "inflation"), h("f1", "food"), h("l1", "lpg"), h("p1", "power"), h("x1", "water"),
+  ];
+  const seenW1 = [{ id: "w1", section: "living" as const, date: "2026-12-01" }];
+  const d = await buildDigest(sources({ living: ok(living) }), seenW1, TODAY);
+  assert.deepEqual(d.sections[3].items.map((i) => i.id), ["fx", "meco:a", "w2", "i1", "f1", "l1", "p1"]);
+});
