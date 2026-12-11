@@ -355,13 +355,93 @@
     "date": "2026-12-11"
   },
   {
-    "id": "verse:Psalm 46:1",
-    "section": "verse",
-    "date": "2026-12-11"
-  },
-  {
     "id": "zed-industries/gpui",
     "section": "trending",
     "date": "2026-12-11"
+  },
+  {
+    "id": "cloudflare/security-audit-skill",
+    "section": "trending",
+    "date": "2026-12-12"
+  },
+  {
+    "id": "CVE-2026-131530",
+    "section": "security",
+    "date": "2026-12-12"
+  },
+  {
+    "id": "CVE-2026-140097",
+    "section": "security",
+    "date": "2026-12-12"
+  },
+  {
+    "id": "CVE-2026-142748",
+    "section": "security",
+    "date": "2026-12-12"
+  },
+  {
+    "id": "CVE-2026-144435",
+    "section": "security",
+    "date": "2026-12-12"
+  },
+  {
+    "id": "CVE-2026-145717",
+    "section": "security",
+    "date": "2026-12-12"
+  },
+  {
+    "id": "DietrichGebert/ponytail",
+    "section": "trending",
+    "date": "2026-12-12"
+  },
+  {
+    "id": "forcedotcom/sf-skills",
+    "section": "trending",
+    "date": "2026-12-12"
+  },
+  {
+    "id": "hn:50847856",
+    "section": "ai",
+    "date": "2026-12-12"
+  },
+  {
+    "id": "hn:50848787",
+    "section": "ai",
+    "date": "2026-12-12"
+  },
+  {
+    "id": "hn:50850418",
+    "section": "ai",
+    "date": "2026-12-12"
+  },
+  {
+    "id": "hn:50852005",
+    "section": "ai",
+    "date": "2026-12-12"
+  },
+  {
+    "id": "hn:50857431",
+    "section": "ai",
+    "date": "2026-12-12"
+  },
+  {
+    "id": "MiniMax-AI/minimax-code",
+    "section": "trending",
+    "date": "2026-12-12"
+  },
+  {
+    "id": "news:https://business.inquirer.net/626025/ph-poised-to-stay-as-worlds-top-rice-importer",
+    "section": "living",
+    "date": "2026-12-12"
+  },
+  {
+    "id": "verse:Psalm 46:10",
+    "section": "verse",
+    "date": "2026-12-12"
+  },
+  {
+    "id": "xtool-org/xtool",
+    "section": "trending",
+    "date": "2026-12-12"
   }
 ]
