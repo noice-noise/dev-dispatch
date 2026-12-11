@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	>
+
+<channel>
+	<title>Mactan Electric Company Inc.</title>
+	<atom:link href="https://mecomactan.com/feed/" rel="self" type="application/rss+xml" />
+	<link>https://mecomactan.com</link>
+	<description>Mactan Electric Company Inc.</description>
+	<lastBuildDate>Thu, 10 Dec 2026 03:30:21 +0000</lastBuildDate>
+	<language>en-US</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=6.5.15</generator>
+
+ 
+	<item>
+		<title>DECEMBER 08, 2026 OUTAGE NOTICES</title>
+		<link>https://mecomactan.com/2026/12/08/december-08-2026-outage-notices/</link>
+		
+		<dc:creator><![CDATA[Justin Ycong]]></dc:creator>
+		<pubDate>Tue, 08 Dec 2026 23:30:10 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://mecomactan.com/?p=12373</guid>
+
+					<description><![CDATA[]]></description>
+										
+					
+		
+		
+			</item>
+<item>
+		<title>DECEMBER 06, 2026 OUTAGE NOTICES</title>
+		<link>https://mecomactan.com/2026/12/06/december-06-2026-outage-notices/</link>
+		
+		<dc:creator><![CDATA[Justin Ycong]]></dc:creator>
+		<pubDate>Sun, 06 Dec 2026 23:53:30 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://mecomactan.com/?p=12369</guid>
+
+					<description><![CDATA[]]></description>
+										
+					
+		
+		
+			</item>
+</channel>
+</rss>

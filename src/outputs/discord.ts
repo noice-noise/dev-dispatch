@@ -15,6 +15,7 @@ export const SECTION_STYLE: Record<SectionId, { title: string; color: number }> 
   security: { title: "🔴 Security", color: 0xd93025 },
   ai: { title: "🤖 AI", color: 0x7c4dff },
   trending: { title: "⭐ GitHub Trending", color: 0xf9ab00 },
+  living: { title: "💸 Cost of Living", color: 0x00897b },
   verse: { title: "📖 Verse of the Day", color: 0x1e8e3e },
 };
 

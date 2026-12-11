@@ -1,18 +1,11 @@
 import { arrangeSecurity } from "./sources/security.ts";
 import { isFresh } from "./state.ts";
+import { withTimeout } from "./timeout.ts";
 import { SECTION_ORDER, type Digest, type SectionId, type SectionResult, type SeenEntry, type Item } from "./types.ts";
 
 export type SourceFn = () => Promise<Item[]>;
 
-export const MAX_ITEMS: Record<SectionId, number> = { security: 5, ai: 5, trending: 5, verse: 1 };
-
-function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  const timeout = new Promise<never>((_, reject) => {
-    timer = setTimeout(() => reject(new Error(`timed out after ${ms} ms`)), ms);
-  });
-  return Promise.race([p, timeout]).finally(() => clearTimeout(timer));
-}
+export const MAX_ITEMS: Record<SectionId, number> = { security: 5, ai: 5, trending: 5, living: 9, verse: 1 };
 
 /** Runs every source with a timeout, drops seen items, caps each section. */
 export async function buildDigest(

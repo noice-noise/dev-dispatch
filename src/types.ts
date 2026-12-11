@@ -1,6 +1,6 @@
-export type SectionId = "security" | "ai" | "trending" | "verse";
+export type SectionId = "security" | "ai" | "trending" | "living" | "verse";
 
-export const SECTION_ORDER: readonly SectionId[] = ["security", "ai", "trending", "verse"];
+export const SECTION_ORDER: readonly SectionId[] = ["security", "ai", "trending", "living", "verse"];
 
 export interface Item {
   id: string;
@@ -10,6 +10,10 @@ export interface Item {
   url: string;
   /** Which security feed produced the item; used to cap KEV slots. */
   source?: "kev" | "ghsa" | "nvd";
+  /** Rebuilt every run (peso, fuel, holiday lines): skips the seen check and is never recorded. */
+  sticky?: boolean;
+  /** Bible version of a verse item. */
+  version?: "ESV" | "KJV";
 }
 
 export interface SectionResult {

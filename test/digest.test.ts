@@ -14,18 +14,19 @@ const sources = (over: Partial<Record<SectionId, SourceFn>> = {}): Record<Sectio
   security: ok(mk("security", 2), 15),
   ai: ok(mk("ai", 2), 5),
   trending: ok(mk("trending", 2)),
+  living: ok(mk("living", 2)),
   verse: ok(mk("verse", 1)),
   ...over,
 });
 
 test("MAX_ITEMS matches the spec", () => {
-  assert.deepEqual(MAX_ITEMS, { security: 5, ai: 5, trending: 5, verse: 1 });
+  assert.deepEqual(MAX_ITEMS, { security: 5, ai: 5, trending: 5, living: 9, verse: 1 });
 });
 
 test("sections come back in fixed order regardless of resolve order", async () => {
   const d = await buildDigest(sources(), [], TODAY);
   assert.equal(d.date, TODAY);
-  assert.deepEqual(d.sections.map((s) => s.section), ["security", "ai", "trending", "verse"]);
+  assert.deepEqual(d.sections.map((s) => s.section), ["security", "ai", "trending", "living", "verse"]);
   assert.ok(d.sections.every((s) => s.status === "ok"));
 });
 

@@ -66,6 +66,9 @@ export async function run(opts: RunOptions): Promise<number> {
       security: () => fetchSecurity(fetchFn, now, allow, env.GITHUB_TOKEN),
       ai: () => fetchAi(fetchFn, now),
       trending: () => fetchTrending(fetchFn),
+      living: async () => {
+        throw new Error("not wired yet"); // replaced in Task 6
+      },
       verse: () => fetchVerse(today, paths.verses),
     },
     seen,

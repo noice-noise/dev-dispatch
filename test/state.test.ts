@@ -71,3 +71,13 @@ test("recordSeen restamps an expired entry so a re-shown item is hidden again", 
   const out = pruneSeen(recordSeen([seen("r", "trending", "2026-11-25")], [item("r", "trending")], TODAY), TODAY);
   assert.deepEqual(out, [seen("r", "trending", TODAY)]);
 });
+
+test("isFresh: a sticky living line is always fresh, even if seen yesterday", () => {
+  const sticky: Item = { ...item("fx", "living"), sticky: true };
+  assert.equal(isFresh(sticky, [seen("fx", "living", "2026-12-02")], TODAY), true);
+});
+
+test("recordSeen: sticky items are never recorded", () => {
+  const sticky: Item = { ...item("fx", "living"), sticky: true };
+  assert.deepEqual(recordSeen([], [sticky, item("news:a", "living")], TODAY), [seen("news:a", "living", TODAY)]);
+});

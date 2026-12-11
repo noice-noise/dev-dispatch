@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	xmlns:media="http://search.yahoo.com/mrss/">
+
+<channel>
+	<title>Cebu Daily News</title>
+	<atom:link href="https://cebudailynews.inquirer.net/feed" rel="self" type="application/rss+xml" />
+	<link>https://cebudailynews.inquirer.net/</link>
+	<description>Latest News and Photos from Cebu, Philippines and beyond.</description>
+	<lastBuildDate>Fri, 11 Dec 2026 10:39:59 +0800</lastBuildDate>
+	<language>en-US</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=7.0.9</generator>
+	<item>
+		<title>Pagasa: Scattered rains across Visayas, heat index to reach 42°C Friday</title>
+		<link>https://cebudailynews.inquirer.net/793028/pagasa-scattered-rains-across-visayas-heat-index-to-reach-42c-friday</link>
+					<comments>https://cebudailynews.inquirer.net/793028/pagasa-scattered-rains-across-visayas-heat-index-to-reach-42c-friday#respond</comments>
+		
+		<dc:creator><![CDATA[dsingson]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 09:42:19 +0000</pubDate>
+				<category><![CDATA[Latest News]]></category>
+		<category><![CDATA[News]]></category>
+		<category><![CDATA[Weather]]></category>
+		<category><![CDATA[heat index]]></category>
+		<category><![CDATA[Pagasa]]></category>
+		<category><![CDATA[scattered rains]]></category>
+		<category><![CDATA[Visayas]]></category>
+		<guid isPermaLink="false">https://cebudailynews.inquirer.net/793028/pagasa-scattered-rains-across-visayas-heat-index-to-reach-42c-friday</guid>
+
+					<description><![CDATA[LAPU-LAPU CITY, Cebu — Generally fair weather is expected across most parts of the Visayas with isolated rainshowers and thunderstorms on Dec. 11, 2026, due to the prevailing easterlies, Pagasa said. In its daily forecast, Pagasa said that Eastern Visayas would experience cloudy skies and scattered rains and thunderstorms, while the rest of Visayas, Occidental ]]></description>
+		
+					<wfw:commentRss>https://cebudailynews.inquirer.net/793028/pagasa-scattered-rains-across-visayas-heat-index-to-reach-42c-friday/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content medium="image" url="https://cebudailynews.inquirer.net/files/2026/12/image-46-1200x740.png-1024x631.jpg" width="1024" height="631" />	</item>
+<item>
+		<title>Cebu to deploy 10 electric buses by February 2027</title>
+		<link>https://cebudailynews.inquirer.net/793010/cebu-to-deploy-10-electric-buses-by-february-2027</link>
+					<comments>https://cebudailynews.inquirer.net/793010/cebu-to-deploy-10-electric-buses-by-february-2027#respond</comments>
+		
+		<dc:creator><![CDATA[dsingson]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 06:15:00 +0000</pubDate>
+				<category><![CDATA[Latest News]]></category>
+		<category><![CDATA[News]]></category>
+		<category><![CDATA[Cebu]]></category>
+		<category><![CDATA[electric buses]]></category>
+		<category><![CDATA[February 2027]]></category>
+		<guid isPermaLink="false">https://cebudailynews.inquirer.net/793010/cebu-to-deploy-10-electric-buses-by-february-2027</guid>
+
+					<description><![CDATA[LAPU-LAPU CITY, Cebu — Ten electric buses are expected to begin serving Cebu commuters by February 2027, following a partnership between GET Philippines and five local transport cooperatives facilitated by the Cebu Provincial Government. The buses are expected to arrive in January, with commercial operations targeted to start by Valentine’s Day, February 14. Each cooperative ]]></description>
+		
+					<wfw:commentRss>https://cebudailynews.inquirer.net/793010/cebu-to-deploy-10-electric-buses-by-february-2027/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content medium="image" url="https://cebudailynews.inquirer.net/files/2026/08/bantal-1024x768.jpeg" width="1024" height="768" />	</item>
+</channel>
+</rss>

@@ -48,7 +48,7 @@ export function renderFeed(h: HistoryEntry[], siteUrl: string): string {
   <channel>
     <title>Dev Dispatch</title>
     <link>${escapeXml(siteUrl)}</link>
-    <description>Daily digest: security, AI, GitHub trending, verse</description>
+    <description>Daily digest: security, AI, GitHub trending, cost of living, verse</description>
     <language>en-us</language>
 ${items}
   </channel>
