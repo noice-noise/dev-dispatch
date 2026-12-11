@@ -20,7 +20,7 @@ export const FEEDS: { outlet: string; url: string; cebu: boolean }[] = [
 
 /** In priority order. Local topics only count with a Cebu outlet or a local place name. */
 export const TOPICS: { topic: Topic; local: boolean; keywords: string[] }[] = [
-  { topic: "fuel", local: false, keywords: ["rollback", "price hike", "price hikes", "fuel price", "fuel prices", "oil price", "oil prices", "pump price", "pump prices", "gasoline", "diesel", "kerosene"] },
+  { topic: "fuel", local: false, keywords: ["fuel price", "fuel prices", "oil price", "oil prices", "oil firms", "pump price", "pump prices", "petroleum", "gasoline", "diesel", "kerosene"] },
   { topic: "power", local: true, keywords: ["power rate", "power rates", "electricity rate", "electricity rates", "MECO", "VECO", "ERC", "brownout", "brownouts", "power interruption", "power interruptions", "power outage", "power outages"] },
   { topic: "weather", local: true, keywords: ["PAGASA", "typhoon", "tropical storm", "tropical depression", "signal no.", "low pressure area", "habagat", "amihan", "class suspension", "classes suspended", "suspension of classes", "work suspension", "walang pasok"] },
   { topic: "inflation", local: false, keywords: ["inflation", "policy rate", "Monetary Board"] },
@@ -32,11 +32,14 @@ export const TOPICS: { topic: Topic; local: boolean; keywords: string[] }[] = [
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const MATCHERS = TOPICS.map((t) => ({ ...t, re: new RegExp(`(?<![\\w-])(${t.keywords.map(escape).join("|")})(?![\\w-])`, "i") }));
 const PLACES = /(?<![\w-])(Cebu|Mactan|Lapu-Lapu|Visayas)(?![\w-])/i;
+/** Phrases that contain a food keyword but are not about food. */
+const NOT_FOOD = /\bpork barrel\b/gi;
 const WINDOW_MS = 24 * 3_600_000;
 const MAX_HEADLINES = 5;
 
 /** First topic by priority whose keyword is in the title; local topics may also match the summary. */
-export function classify(title: string, summary: string): Topic | null {
+export function classify(rawTitle: string, rawSummary: string): Topic | null {
+  const [title, summary] = [rawTitle, rawSummary].map((s) => s.replace(NOT_FOOD, " "));
   return (MATCHERS.find((m) => m.re.test(title)) ?? MATCHERS.find((m) => m.local && m.re.test(summary)))?.topic ?? null;
 }
 

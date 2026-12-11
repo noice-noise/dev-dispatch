@@ -47,7 +47,10 @@ export function nextHoliday(list: Holiday[], today: string, days = WINDOW_DAYS):
 export async function fetchHolidays(fetchFn: FetchFn, today: string, localPath: string): Promise<Item[]> {
   const year = Number(today.slice(0, 4));
   const years = today.slice(5, 7) === "12" ? [year, year + 1] : [year];
-  const lists = await Promise.all(years.map(async (y) => parseNager(await getJson(fetchFn, nagerUrl(y)))));
-  const item = nextHoliday([...lists.flat(), ...loadLocal(localPath, years)], today);
+  const lists = await Promise.allSettled(years.map(async (y) => parseNager(await getJson(fetchFn, nagerUrl(y)))));
+  // This year's list is required; next year's (December only) is a bonus that may not be published yet.
+  if (lists[0].status === "rejected") throw lists[0].reason;
+  const national = lists.flatMap((r) => (r.status === "fulfilled" ? r.value : []));
+  const item = nextHoliday([...national, ...loadLocal(localPath, years)], today);
   return item ? [item] : [];
 }

@@ -71,3 +71,18 @@ test("pickHeadlines: within a local topic the Cebu outlet comes first, otherwise
   );
   assert.deepEqual(items.map((i) => i.title), ["Typhoon to hit Cebu tonight", "Typhoon signal no. 2 up over Cebu", "Rice SRP set this week", "Rice prices up in Visayas markets"]);
 });
+
+test("classify: generic hike and rollback words are not fuel without a fuel word", () => {
+  assert.equal(classify("Meralco price hike looms", ""), null);
+  assert.equal(classify("LPG price hike of P2/kg set", ""), "lpg");
+  assert.equal(classify("MRT fare price hike", ""), null);
+  assert.equal(classify("Toll rollback on SLEX", ""), null);
+  assert.equal(classify("Trump tariff rollback", ""), null);
+  assert.equal(classify("Oil firms to implement P2 rollback on diesel Tuesday", ""), "fuel");
+  assert.equal(classify("New fuel price hikes of nearly P3/L set Dec. 8", ""), "fuel");
+});
+
+test("classify: pork barrel is politics, not food", () => {
+  assert.equal(classify("Pork barrel scandal widens", ""), null);
+  assert.equal(classify("Pork prices up in Cebu markets", ""), "food");
+});

@@ -62,3 +62,13 @@ test("fetchHolidays: outside December asks only this year; missing local file is
   assert.equal(calls.length, 1);
   assert.equal(items[0].title, "🗓 Mon, Nov 30: Bonifacio Day");
 });
+
+test("fetchHolidays: a missing next-year list in December keeps this year's holidays", async () => {
+  const fetchFn = stubFetch({ "date.nager.at": (u: string) => (u.includes("/2027/") ? new Response("nope", { status: 404 }) : Response.json(fixture("living/nager-2026.json"))) });
+  const items = await fetchHolidays(fetchFn, "2026-12-20", "/nonexistent/local.json");
+  assert.equal(items[0]?.title, "🗓 Thu, Dec 24: Christmas Eve");
+});
+
+test("fetchHolidays: this year's list failing still fails the source", async () => {
+  await assert.rejects(fetchHolidays(stubFetch({ "date.nager.at": 500 }), "2026-12-20", "/nonexistent/local.json"));
+});
