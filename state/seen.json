@@ -435,13 +435,63 @@
     "date": "2026-12-12"
   },
   {
-    "id": "verse:Psalm 46:10",
-    "section": "verse",
-    "date": "2026-12-12"
-  },
-  {
     "id": "xtool-org/xtool",
     "section": "trending",
     "date": "2026-12-12"
+  },
+  {
+    "id": "BaaRai/ARTEX",
+    "section": "trending",
+    "date": "2026-12-13"
+  },
+  {
+    "id": "CopilotKit/OpenBot",
+    "section": "trending",
+    "date": "2026-12-13"
+  },
+  {
+    "id": "hn:50859956",
+    "section": "ai",
+    "date": "2026-12-13"
+  },
+  {
+    "id": "hn:50860283",
+    "section": "ai",
+    "date": "2026-12-13"
+  },
+  {
+    "id": "hn:50861666",
+    "section": "ai",
+    "date": "2026-12-13"
+  },
+  {
+    "id": "hn:50863065",
+    "section": "ai",
+    "date": "2026-12-13"
+  },
+  {
+    "id": "hn:50868206",
+    "section": "ai",
+    "date": "2026-12-13"
+  },
+  {
+    "id": "PathOfBuildingCommunity/PathOfBuilding-PoE2",
+    "section": "trending",
+    "date": "2026-12-13"
+  },
+  {
+    "id": "twobirdsfly/Hentai-Park",
+    "section": "trending",
+    "date": "2026-12-13"
+  },
+  {
+    "id": "verse:Isaiah 41:10",
+    "section": "verse",
+    "date": "2026-12-13"
+  },
+  {
+    "id": "weave-os/router",
+    "section": "trending",
+    "date": "2026-12-13"
   }
 ]
