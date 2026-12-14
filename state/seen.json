@@ -50,31 +50,6 @@
     "date": "2026-12-07"
   },
   {
-    "id": "lukasz-madon/awesome-remote-job",
-    "section": "trending",
-    "date": "2026-12-07"
-  },
-  {
-    "id": "magnitudedev/magnitude",
-    "section": "trending",
-    "date": "2026-12-07"
-  },
-  {
-    "id": "Niko1221/Strata",
-    "section": "trending",
-    "date": "2026-12-07"
-  },
-  {
-    "id": "RinDig/icm-architect",
-    "section": "trending",
-    "date": "2026-12-07"
-  },
-  {
-    "id": "thesysdev/openui",
-    "section": "trending",
-    "date": "2026-12-07"
-  },
-  {
     "id": "bitcoin/bitcoin",
     "section": "trending",
     "date": "2026-12-08"
@@ -540,8 +515,73 @@
     "date": "2026-12-14"
   },
   {
-    "id": "verse:Hebrews 11:1",
+    "id": "Alishahryar1/free-claude-code",
+    "section": "trending",
+    "date": "2026-12-15"
+  },
+  {
+    "id": "Genymobile/scrcpy",
+    "section": "trending",
+    "date": "2026-12-15"
+  },
+  {
+    "id": "heygen-com/hyperframes",
+    "section": "trending",
+    "date": "2026-12-15"
+  },
+  {
+    "id": "hn:50883914",
+    "section": "ai",
+    "date": "2026-12-15"
+  },
+  {
+    "id": "hn:50889013",
+    "section": "ai",
+    "date": "2026-12-15"
+  },
+  {
+    "id": "hn:50890747",
+    "section": "ai",
+    "date": "2026-12-15"
+  },
+  {
+    "id": "hn:50892409",
+    "section": "ai",
+    "date": "2026-12-15"
+  },
+  {
+    "id": "hn:50893169",
+    "section": "ai",
+    "date": "2026-12-15"
+  },
+  {
+    "id": "horizon-rust/horizon",
+    "section": "trending",
+    "date": "2026-12-15"
+  },
+  {
+    "id": "news:https://business.inquirer.net/626419/fresh-diesel-gasoline-rollbacks-set-this-week",
+    "section": "living",
+    "date": "2026-12-15"
+  },
+  {
+    "id": "news:https://business.inquirer.net/626520/ph-to-import-85000-mt-of-refined-sugar-for-stable-supply",
+    "section": "living",
+    "date": "2026-12-15"
+  },
+  {
+    "id": "news:https://www.philstar.com/business/2026/12/15/2576842/inflation-limits-bsps-room-revive-growth",
+    "section": "living",
+    "date": "2026-12-15"
+  },
+  {
+    "id": "openai/skills",
+    "section": "trending",
+    "date": "2026-12-15"
+  },
+  {
+    "id": "verse:Romans 6:23",
     "section": "verse",
-    "date": "2026-12-14"
+    "date": "2026-12-15"
   }
 ]
