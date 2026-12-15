@@ -50,16 +50,6 @@
     "date": "2026-12-07"
   },
   {
-    "id": "bitcoin/bitcoin",
-    "section": "trending",
-    "date": "2026-12-08"
-  },
-  {
-    "id": "BitterSecurity/Decepticon",
-    "section": "trending",
-    "date": "2026-12-08"
-  },
-  {
     "id": "CVE-2026-145693",
     "section": "security",
     "date": "2026-12-08"
@@ -87,21 +77,6 @@
   {
     "id": "hn:50798847",
     "section": "ai",
-    "date": "2026-12-08"
-  },
-  {
-    "id": "Infisical/infisical",
-    "section": "trending",
-    "date": "2026-12-08"
-  },
-  {
-    "id": "tt-a1i/archify",
-    "section": "trending",
-    "date": "2026-12-08"
-  },
-  {
-    "id": "unslothai/unsloth",
-    "section": "trending",
     "date": "2026-12-08"
   },
   {
@@ -580,8 +555,78 @@
     "date": "2026-12-15"
   },
   {
-    "id": "verse:Romans 6:23",
+    "id": "BitterSecurity/Decepticon",
+    "section": "trending",
+    "date": "2026-12-16"
+  },
+  {
+    "id": "CVE-2026-123903",
+    "section": "security",
+    "date": "2026-12-16"
+  },
+  {
+    "id": "CVE-2026-142119",
+    "section": "security",
+    "date": "2026-12-16"
+  },
+  {
+    "id": "danieldaeschle/rusty-teams",
+    "section": "trending",
+    "date": "2026-12-16"
+  },
+  {
+    "id": "hn:50899093",
+    "section": "ai",
+    "date": "2026-12-16"
+  },
+  {
+    "id": "hn:50899404",
+    "section": "ai",
+    "date": "2026-12-16"
+  },
+  {
+    "id": "hn:50899739",
+    "section": "ai",
+    "date": "2026-12-16"
+  },
+  {
+    "id": "hn:50905666",
+    "section": "ai",
+    "date": "2026-12-16"
+  },
+  {
+    "id": "hn:50906767",
+    "section": "ai",
+    "date": "2026-12-16"
+  },
+  {
+    "id": "mattpocock/skills",
+    "section": "trending",
+    "date": "2026-12-16"
+  },
+  {
+    "id": "meco:https://mecomactan.com/2026/12/12/december-12-2026-outage-notices/",
+    "section": "living",
+    "date": "2026-12-16"
+  },
+  {
+    "id": "news:https://www.gmanetwork.com/news/money/economy/1012723/ph-rice-imports-hit-5-36-mt-as-of-dec-10-says-da/story/",
+    "section": "living",
+    "date": "2026-12-16"
+  },
+  {
+    "id": "obra/superpowers",
+    "section": "trending",
+    "date": "2026-12-16"
+  },
+  {
+    "id": "openai/plugins",
+    "section": "trending",
+    "date": "2026-12-16"
+  },
+  {
+    "id": "verse:John 14:6",
     "section": "verse",
-    "date": "2026-12-15"
+    "date": "2026-12-16"
   }
 ]
