@@ -80,16 +80,6 @@
     "date": "2026-12-08"
   },
   {
-    "id": "andrewyng/openworker",
-    "section": "trending",
-    "date": "2026-12-09"
-  },
-  {
-    "id": "ChromeDevTools/chrome-devtools-mcp",
-    "section": "trending",
-    "date": "2026-12-09"
-  },
-  {
     "id": "hn:50803387",
     "section": "ai",
     "date": "2026-12-09"
@@ -112,21 +102,6 @@
   {
     "id": "hn:50812001",
     "section": "ai",
-    "date": "2026-12-09"
-  },
-  {
-    "id": "jackwener/OpenCLI",
-    "section": "trending",
-    "date": "2026-12-09"
-  },
-  {
-    "id": "jesdga95/basalt",
-    "section": "trending",
-    "date": "2026-12-09"
-  },
-  {
-    "id": "ruvnet/ruflo",
-    "section": "trending",
     "date": "2026-12-09"
   },
   {
@@ -625,8 +600,88 @@
     "date": "2026-12-16"
   },
   {
-    "id": "verse:John 14:6",
+    "id": "aquasecurity/trivy",
+    "section": "trending",
+    "date": "2026-12-17"
+  },
+  {
+    "id": "CVE-2022-26771",
+    "section": "security",
+    "date": "2026-12-17"
+  },
+  {
+    "id": "CVE-2022-32793",
+    "section": "security",
+    "date": "2026-12-17"
+  },
+  {
+    "id": "CVE-2024-3157",
+    "section": "security",
+    "date": "2026-12-17"
+  },
+  {
+    "id": "CVE-2025-29927",
+    "section": "security",
+    "date": "2026-12-17"
+  },
+  {
+    "id": "CVE-2026-120017",
+    "section": "security",
+    "date": "2026-12-17"
+  },
+  {
+    "id": "gofiber/fiber",
+    "section": "trending",
+    "date": "2026-12-17"
+  },
+  {
+    "id": "hn:50911482",
+    "section": "ai",
+    "date": "2026-12-17"
+  },
+  {
+    "id": "hn:50914441",
+    "section": "ai",
+    "date": "2026-12-17"
+  },
+  {
+    "id": "hn:50917761",
+    "section": "ai",
+    "date": "2026-12-17"
+  },
+  {
+    "id": "hn:50921426",
+    "section": "ai",
+    "date": "2026-12-17"
+  },
+  {
+    "id": "hn:50921547",
+    "section": "ai",
+    "date": "2026-12-17"
+  },
+  {
+    "id": "jamwithai/production-agentic-rag-course",
+    "section": "trending",
+    "date": "2026-12-17"
+  },
+  {
+    "id": "news:https://business.inquirer.net/626860/rice-onion-overpricing-flagged-by-agri-chief",
+    "section": "living",
+    "date": "2026-12-17"
+  },
+  {
+    "id": "shanraisshan/claude-code-best-practice",
+    "section": "trending",
+    "date": "2026-12-17"
+  },
+  {
+    "id": "verse:Matthew 5:16",
     "section": "verse",
-    "date": "2026-12-16"
+    "date": "2026-12-17"
+  },
+  {
+    "id": "Zaneris/passenger",
+    "section": "trending",
+    "date": "2026-12-17"
   }
 ]
