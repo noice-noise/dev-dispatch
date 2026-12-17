@@ -130,16 +130,6 @@
     "date": "2026-12-10"
   },
   {
-    "id": "ethanplusai/sellbird",
-    "section": "trending",
-    "date": "2026-12-10"
-  },
-  {
-    "id": "hindsightai/hindsight",
-    "section": "trending",
-    "date": "2026-12-10"
-  },
-  {
     "id": "hn:50822944",
     "section": "ai",
     "date": "2026-12-10"
@@ -162,21 +152,6 @@
   {
     "id": "hn:50826766",
     "section": "ai",
-    "date": "2026-12-10"
-  },
-  {
-    "id": "langbot-app/LangBot",
-    "section": "trending",
-    "date": "2026-12-10"
-  },
-  {
-    "id": "PurpleDoubleD/locally-uncensored",
-    "section": "trending",
-    "date": "2026-12-10"
-  },
-  {
-    "id": "XiaomingX/ai-money-maker-handbook",
-    "section": "trending",
     "date": "2026-12-10"
   },
   {
@@ -675,13 +650,83 @@
     "date": "2026-12-17"
   },
   {
-    "id": "verse:Matthew 5:16",
-    "section": "verse",
-    "date": "2026-12-17"
-  },
-  {
     "id": "Zaneris/passenger",
     "section": "trending",
     "date": "2026-12-17"
+  },
+  {
+    "id": "commaai/openpilot",
+    "section": "trending",
+    "date": "2026-12-18"
+  },
+  {
+    "id": "CVE-2022-51036",
+    "section": "security",
+    "date": "2026-12-18"
+  },
+  {
+    "id": "CVE-2026-133146",
+    "section": "security",
+    "date": "2026-12-18"
+  },
+  {
+    "id": "CVE-2026-151754",
+    "section": "security",
+    "date": "2026-12-18"
+  },
+  {
+    "id": "CVE-2026-154269",
+    "section": "security",
+    "date": "2026-12-18"
+  },
+  {
+    "id": "CVE-2026-86934",
+    "section": "security",
+    "date": "2026-12-18"
+  },
+  {
+    "id": "google-gemini/gemini-skills",
+    "section": "trending",
+    "date": "2026-12-18"
+  },
+  {
+    "id": "hn:50927560",
+    "section": "ai",
+    "date": "2026-12-18"
+  },
+  {
+    "id": "hn:50927814",
+    "section": "ai",
+    "date": "2026-12-18"
+  },
+  {
+    "id": "hn:50933107",
+    "section": "ai",
+    "date": "2026-12-18"
+  },
+  {
+    "id": "hn:50938868",
+    "section": "ai",
+    "date": "2026-12-18"
+  },
+  {
+    "id": "hn:50940325",
+    "section": "ai",
+    "date": "2026-12-18"
+  },
+  {
+    "id": "news:https://business.inquirer.net/626952/bsp-delivers-fresh-rate-hike-to-fight-inflation",
+    "section": "living",
+    "date": "2026-12-18"
+  },
+  {
+    "id": "news:https://business.inquirer.net/627061/da-sees-higher-rice-imports-to-counter-el-nino-impact",
+    "section": "living",
+    "date": "2026-12-18"
+  },
+  {
+    "id": "verse:Psalm 37:4",
+    "section": "verse",
+    "date": "2026-12-18"
   }
 ]
