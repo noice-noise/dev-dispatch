@@ -10,7 +10,7 @@ import { fixture, stubFetch } from "./helpers.ts";
 
 const TODAY = "2026-12-03";
 const NOW = new Date("2026-12-02T22:47:00Z");
-const allow: Allowlist = loadAllowlist(new URL("../config/allowlist.json", import.meta.url).pathname);
+const allow = loadAllowlist(new URL("../config/allowlist.json", import.meta.url).pathname);
 const kev = fixture("kev.json");
 const ghsa = fixture("ghsa.json");
 const nvd = fixture("nvd.json");
@@ -87,7 +87,7 @@ test("parseGhsa falls back to the GHSA id and 'none yet' fix", () => {
 });
 
 test("parseNvd keeps CVSS >= 9 CVEs matching a product, highest score first", () => {
-  const items = parseNvd(nvd, allow.products);
+  const items = parseNvd(nvd, allow.products, allow.nvdAliases);
   assert.deepEqual(items.map((i) => i.id), ["CVE-2026-125160", "CVE-2026-990001"]);
   const chrome = items[1];
   assert.equal(chrome.context, "CVSS 9.6 · Chrome");
@@ -100,7 +100,7 @@ test("parseNvd keeps CVSS >= 9 CVEs matching a product, highest score first", ()
 test("parseNvd drops CVEs below 9.0", () => {
   const low = structuredClone(nvd) as any;
   for (const v of low.vulnerabilities) for (const m of v.cve.metrics.cvssMetricV31) m.cvssData.baseScore = 8.9;
-  assert.deepEqual(parseNvd(low, allow.products), []);
+  assert.deepEqual(parseNvd(low, allow.products, allow.nvdAliases), []);
 });
 
 test("fetchSecurity orders KEV, GHSA, NVD and counts a CVE once", async () => {
@@ -167,7 +167,7 @@ test("nvdRecentUrl asks for every CVE of the last 30 hours, unfiltered, in one p
 });
 
 test("parseNvd keeps a critical CVE scored only by its CNA (CVSS 3.0, Secondary)", () => {
-  assert.deepEqual(parseNvd(nvdRecent, allow.products).map((i) => [i.id, i.context]), [
+  assert.deepEqual(parseNvd(nvdRecent, allow.products, allow.nvdAliases).map((i) => [i.id, i.context]), [
     ["CVE-2026-990002", "CVSS 9.8 · Node.js"],
     ["CVE-2026-125160", "CVSS 9.8 · Tailscale"],
   ]);
@@ -184,4 +184,58 @@ test("fetchSecurity keeps NVD items when only one of the two NVD queries fails",
   assert.deepEqual((await fetchSecurity(recentOnly, NOW, allow)).map((i) => i.id), ["CVE-2026-990002", "CVE-2026-125160"]);
   const weekOnly = stubFetch({ "www.cisa.gov": 500, "api.github.com": 500, "services.nvd.nist.gov": nvdRoute(nvd, 500) });
   assert.deepEqual((await fetchSecurity(weekOnly, NOW, allow)).map((i) => i.id), ["CVE-2026-125160", "CVE-2026-990001"]);
+});
+
+/** One NVD record: a critical CVE with the given affected vendor/product pairs and description. */
+const cveRecord = (id: string, affected: [string, string][], desc: string) => ({
+  cve: {
+    id,
+    descriptions: [{ lang: "en", value: desc }],
+    ...(affected.length ? { affected: [{ affectedData: affected.map(([vendor, product]) => ({ vendor, product })) }] } : {}),
+    metrics: { cvssMetricV31: [{ type: "Secondary", cvssData: { baseScore: 9.8 } }] },
+  },
+});
+const page = (...records: ReturnType<typeof cveRecord>[]) => ({ vulnerabilities: records });
+
+test("parseNvd ignores a stack name the description only mentions when the affected product is something else", () => {
+  const loose = page(
+    cveRecord("CVE-2026-900001", [["Apache Software Foundation", "Apache Pinot"]], "The decoder allowed a table config to load a Java JAR from a writable location."),
+    cveRecord("CVE-2026-900002", [["shibing624", "agentica"]], "Attackers escape the sandbox by planting a nested git repository with core.fsmonitor set."),
+    cveRecord("CVE-2026-900003", [["OpenStack", "Manila"]], "Only deployments running Python 3.9 or later are affected."),
+    cveRecord("CVE-2026-900004", [["Govee", "Govee Home"]], "The Govee Home Android application embeds a shared key."),
+    cveRecord("CVE-2026-900005", [["jedrichards", "rsyncwrapper"]], "Attackers run commands with the privileges of the Node.js process."),
+    cveRecord("CVE-2026-900006", [["Google", "gRPC Python (grpcio)"]], "A use after free in gRPC Python lets a remote attacker crash the server."),
+    cveRecord("CVE-2026-900007", [["chrome-php", "chrome"]], "chrome-php lets a crafted page run code in Chrome."),
+  );
+  assert.deepEqual(parseNvd(loose, allow.products, allow.nvdAliases).map((i) => i.id), []);
+});
+
+test("parseNvd matches the affected product by name or by the vendor/product alias in the allowlist", () => {
+  const hits = page(
+    cveRecord("CVE-2026-900011", [["nodejs", "node"]], "A use-after-free in the JSON parser of V8."),
+    cveRecord("CVE-2026-900012", [["Google", "Chrome"]], "Use after free in FileAPI."),
+    cveRecord("CVE-2026-900013", [["FFmpeg", "FFmpeg"]], "Heap overflow in a demuxer."),
+    cveRecord("CVE-2026-900014", [["Apple", "macOS"]], "A kernel issue."),
+    cveRecord("CVE-2026-900015", [["Microsoft", "Microsoft Teams"]], "Remote code execution."),
+  );
+  assert.deepEqual(parseNvd(hits, allow.products, allow.nvdAliases).map((i) => i.context), [
+    "CVSS 9.8 · Node.js",
+    "CVSS 9.8 · Chrome",
+    "CVSS 9.8 · FFmpeg",
+    "CVSS 9.8 · macOS",
+    "CVSS 9.8 · Microsoft Teams",
+  ]);
+});
+
+test("parseNvd falls back to the description only when a CVE lists no affected product", () => {
+  const bare = page(cveRecord("CVE-2026-900021", [], "Use after free in V8 in Google Chrome allows code execution."));
+  assert.deepEqual(parseNvd(bare, allow.products, allow.nvdAliases).map((i) => i.context), ["CVSS 9.8 · Chrome"]);
+});
+
+test("loadAllowlist reads nvdAliases, keyed by allowlisted products, as lowercase vendor/product pairs", () => {
+  assert.deepEqual(allow.nvdAliases["Node.js"], ["nodejs/node", "nodejs/node.js"]);
+  for (const [product, pairs] of Object.entries(allow.nvdAliases)) {
+    assert.ok(allow.products.includes(product), product);
+    for (const p of pairs) assert.match(p, /^[^/A-Z]+\/[^/A-Z]+$/, `${product}: ${p}`);
+  }
 });

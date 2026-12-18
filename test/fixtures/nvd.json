@@ -194,17 +194,6 @@
             "value": "Duplicate of a KEV entry: TYPO3 CMS extension used behind Tailscale funnel allows remote code execution."
           }
         ],
-        "affected": [
-          {
-            "source": "fixture@synthetic",
-            "affectedData": [
-              {
-                "vendor": "TYPO3",
-                "product": "TYPO3 CMS"
-              }
-            ]
-          }
-        ],
         "metrics": {
           "cvssMetricV31": [
             {

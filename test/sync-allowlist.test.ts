@@ -32,3 +32,10 @@ test("syncAllowlist rewrites npmPackages only and reports the diff", () => {
   const out = JSON.parse(readFileSync(file, "utf8"));
   assert.deepEqual(out, { products: ["Chrome"], npmPackages: ["next", "react", "typescript", "zod"] });
 });
+
+test("syncAllowlist keeps keys it does not own, such as nvdAliases", () => {
+  const file = join(mkdtempSync(join(tmpdir(), "allow-")), "allowlist.json");
+  writeFileSync(file, JSON.stringify({ products: ["Node.js"], npmPackages: [], nvdAliases: { "Node.js": ["nodejs/node"] } }));
+  syncAllowlist(devDir(), file);
+  assert.deepEqual(JSON.parse(readFileSync(file, "utf8")).nvdAliases, { "Node.js": ["nodejs/node"] });
+});

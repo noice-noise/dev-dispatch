@@ -86,5 +86,84 @@
     "vitest",
     "zod",
     "zustand"
-  ]
+  ],
+  "nvdAliases": {
+    "Node.js": [
+      "nodejs/node",
+      "nodejs/node.js"
+    ],
+    "Chrome": [
+      "google/chrome"
+    ],
+    "Chromium": [
+      "google/chromium",
+      "chromium/chromium"
+    ],
+    "Python": [
+      "python/python",
+      "python/cpython",
+      "python software foundation/python",
+      "python software foundation/cpython"
+    ],
+    "Java": [
+      "oracle/java se",
+      "oracle/java se jdk and jre",
+      "oracle/jdk",
+      "oracle/jre"
+    ],
+    "OpenJDK": [
+      "openjdk/openjdk",
+      "oracle/openjdk"
+    ],
+    "Git": [
+      "git/git",
+      "git-scm/git",
+      "git project/git"
+    ],
+    "npm": [
+      "npm/npm",
+      "npm/cli",
+      "npmjs/npm",
+      "npm/npm cli",
+      "github/npm"
+    ],
+    "React": [
+      "facebook/react",
+      "meta/react"
+    ],
+    "Android": [
+      "google/android"
+    ],
+    "macOS": [
+      "apple/macos"
+    ],
+    "Safari": [
+      "apple/safari"
+    ],
+    "Next.js": [
+      "vercel/next.js",
+      "vercel/next",
+      "vercel/nextjs"
+    ],
+    "React Native": [
+      "facebook/react-native",
+      "meta/react-native",
+      "facebook/react native",
+      "meta/react native"
+    ],
+    "Tailwind CSS": [
+      "tailwindlabs/tailwindcss",
+      "tailwindlabs/tailwind css"
+    ],
+    "Claude Code": [
+      "anthropic/claude code",
+      "anthropic/claude-code",
+      "anthropics/claude-code"
+    ],
+    "GitHub CLI": [
+      "cli/cli",
+      "github/cli",
+      "github/github cli"
+    ]
+  }
 }

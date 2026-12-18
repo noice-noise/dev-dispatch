@@ -29,7 +29,7 @@ export async function fetchSecurity(
   const results = await Promise.allSettled([
     withTimeout(getJson(fetchFn, KEV_URL), timeoutMs, "KEV").then((j) => parseKev(j, digestDate(now))),
     withTimeout(getJson(fetchFn, ghsaUrl(now), ghHeaders), timeoutMs, "GHSA").then((j) => parseGhsa(j, allow)),
-    fetchNvd(fetchFn, now, allow.products, timeoutMs),
+    fetchNvd(fetchFn, now, allow.products, allow.nvdAliases ?? {}, timeoutMs),
   ]);
   if (results.every((r) => r.status === "rejected")) {
     throw new Error(`all security sources failed: ${results.map((r) => (r as PromiseRejectedResult).reason).join("; ")}`);
@@ -51,7 +51,7 @@ export async function fetchSecurity(
 type NvdPage = { vulnerabilities?: { cve: { id: string } }[] };
 
 /** The week of NVD-scored criticals plus the last day and a bit unfiltered; fails only if both queries fail. */
-async function fetchNvd(fetchFn: FetchFn, now: Date, products: string[], timeoutMs: number): Promise<Item[]> {
+async function fetchNvd(fetchFn: FetchFn, now: Date, products: string[], aliases: Record<string, string[]>, timeoutMs: number): Promise<Item[]> {
   const pages = await Promise.allSettled([
     withTimeout(getJson(fetchFn, nvdApiUrl(now)), timeoutMs, "NVD"),
     withTimeout(getJson(fetchFn, nvdRecentUrl(now)), timeoutMs, "NVD recent"),
@@ -64,7 +64,7 @@ async function fetchNvd(fetchFn: FetchFn, now: Date, products: string[], timeout
     if (p.status !== "fulfilled") continue;
     for (const v of (p.value as NvdPage).vulnerabilities ?? []) if (!byId.has(v.cve.id)) byId.set(v.cve.id, v);
   }
-  return parseNvd({ vulnerabilities: [...byId.values()] }, products);
+  return parseNvd({ vulnerabilities: [...byId.values()] }, products, aliases);
 }
 
 /** KEV entries skip the allowlist, so they get at most this many slots ahead of stack items. */

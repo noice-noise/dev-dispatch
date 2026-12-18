@@ -1,4 +1,4 @@
-import { matchesProduct } from "../allowlist.ts";
+import { matchesAffected, matchesProduct } from "../allowlist.ts";
 import type { Item } from "../types.ts";
 import { LOOKBACK_DAYS } from "./ghsa.ts";
 import { nvdUrl } from "./kev.ts";
@@ -43,15 +43,20 @@ export function nvdRecentUrl(now: Date): string {
 const maxScore = (cve: Cve) =>
   Math.max(0, ...Object.values(cve.metrics ?? {}).flat().map((m) => m.cvssData?.baseScore ?? 0));
 
-/** Critical CVEs whose vendor/product or description names an allowlisted product, highest score first. */
-export function parseNvd(json: unknown, products: string[]): Item[] {
+/**
+ * Critical CVEs that affect an allowlisted product, highest score first. The affected
+ * vendor/product entries decide; a stack name the description merely mentions ("a Java
+ * JAR", "the Node.js process") does not count. CVEs with no affected entries fall back
+ * to the description.
+ */
+export function parseNvd(json: unknown, products: string[], aliases: Record<string, string[]> = {}): Item[] {
   const scored: { item: Item; score: number }[] = [];
   for (const { cve } of (json as { vulnerabilities?: { cve: Cve }[] }).vulnerabilities ?? []) {
     const score = maxScore(cve);
     if (score < MIN_SCORE) continue;
     const desc = cve.descriptions?.find((d) => d.lang === "en")?.value ?? "";
-    const affected = (cve.affected ?? []).flatMap((a) => a.affectedData ?? []).map((d) => `${d.vendor ?? ""} ${d.product ?? ""}`);
-    const product = matchesProduct([...affected, desc].join("\n"), products);
+    const affected = (cve.affected ?? []).flatMap((a) => a.affectedData ?? []);
+    const product = affected.length ? matchesAffected(affected, products, aliases) : matchesProduct(desc, products);
     if (!product) continue;
     const short = desc.length > TITLE_CHARS ? `${desc.slice(0, TITLE_CHARS)}…` : desc;
     scored.push({
