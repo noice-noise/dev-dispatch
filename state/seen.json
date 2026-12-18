@@ -185,11 +185,6 @@
     "date": "2026-12-11"
   },
   {
-    "id": "elastic/elasticsearch",
-    "section": "trending",
-    "date": "2026-12-11"
-  },
-  {
     "id": "hn:50832741",
     "section": "ai",
     "date": "2026-12-11"
@@ -220,18 +215,8 @@
     "date": "2026-12-11"
   },
   {
-    "id": "koala73/worldmonitor",
-    "section": "trending",
-    "date": "2026-12-11"
-  },
-  {
     "id": "meco:https://mecomactan.com/2026/12/08/december-08-2026-outage-notices/",
     "section": "living",
-    "date": "2026-12-11"
-  },
-  {
-    "id": "mksglu/context-mode",
-    "section": "trending",
     "date": "2026-12-11"
   },
   {
@@ -247,16 +232,6 @@
   {
     "id": "news:https://www.gmanetwork.com/news/money/economy/1012202/ph-rice-imports-may-rise-to-6-million-mt-in-2026-amid-el-ni-o-da/story/",
     "section": "living",
-    "date": "2026-12-11"
-  },
-  {
-    "id": "NousResearch/hermes-agent",
-    "section": "trending",
-    "date": "2026-12-11"
-  },
-  {
-    "id": "zed-industries/gpui",
-    "section": "trending",
     "date": "2026-12-11"
   },
   {
@@ -725,8 +700,103 @@
     "date": "2026-12-18"
   },
   {
-    "id": "verse:Psalm 37:4",
+    "id": "CVE-2026-143945",
+    "section": "security",
+    "date": "2026-12-19"
+  },
+  {
+    "id": "CVE-2026-146888",
+    "section": "security",
+    "date": "2026-12-19"
+  },
+  {
+    "id": "CVE-2026-152070",
+    "section": "security",
+    "date": "2026-12-19"
+  },
+  {
+    "id": "CVE-2026-152079",
+    "section": "security",
+    "date": "2026-12-19"
+  },
+  {
+    "id": "CVE-2026-155242",
+    "section": "security",
+    "date": "2026-12-19"
+  },
+  {
+    "id": "hn:50947359",
+    "section": "ai",
+    "date": "2026-12-19"
+  },
+  {
+    "id": "hn:50948647",
+    "section": "ai",
+    "date": "2026-12-19"
+  },
+  {
+    "id": "hn:50953208",
+    "section": "ai",
+    "date": "2026-12-19"
+  },
+  {
+    "id": "hn:50953345",
+    "section": "ai",
+    "date": "2026-12-19"
+  },
+  {
+    "id": "hn:50953587",
+    "section": "ai",
+    "date": "2026-12-19"
+  },
+  {
+    "id": "Leonxlnx/cinetic",
+    "section": "trending",
+    "date": "2026-12-19"
+  },
+  {
+    "id": "meco:https://mecomactan.com/2026/12/16/december-16-2026-outage-notices/",
+    "section": "living",
+    "date": "2026-12-19"
+  },
+  {
+    "id": "news:https://business.inquirer.net/627126/bsp-corruption-inflation-sink-q4-consumer-confidence",
+    "section": "living",
+    "date": "2026-12-19"
+  },
+  {
+    "id": "news:https://www.gmanetwork.com/news/money/economy/1013054/da-eyes-30-day-extension-of-pork-import-curbs/story/",
+    "section": "living",
+    "date": "2026-12-19"
+  },
+  {
+    "id": "news:https://www.philstar.com/business/2026/12/18/2577672/diesel-kerosene-prices-poised-p3-liter-rollback-during-christmas-week",
+    "section": "living",
+    "date": "2026-12-19"
+  },
+  {
+    "id": "NVIDIA/physicsnemo",
+    "section": "trending",
+    "date": "2026-12-19"
+  },
+  {
+    "id": "php/php-src",
+    "section": "trending",
+    "date": "2026-12-19"
+  },
+  {
+    "id": "unitycatalog/unitycatalog",
+    "section": "trending",
+    "date": "2026-12-19"
+  },
+  {
+    "id": "verse:Proverbs 16:3",
     "section": "verse",
-    "date": "2026-12-18"
+    "date": "2026-12-19"
+  },
+  {
+    "id": "vllm-project/vllm-ascend",
+    "section": "trending",
+    "date": "2026-12-19"
   }
 ]
