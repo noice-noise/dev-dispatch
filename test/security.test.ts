@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { loadAllowlist, matchesProduct, type Allowlist } from "../src/allowlist.ts";
 import { parseKev } from "../src/sources/kev.ts";
 import { parseGhsa } from "../src/sources/ghsa.ts";
-import { parseNvd } from "../src/sources/nvd.ts";
+import { nvdRecentUrl, parseNvd } from "../src/sources/nvd.ts";
 import { fetchSecurity } from "../src/sources/security.ts";
 import { fixture, stubFetch } from "./helpers.ts";
 
@@ -14,6 +14,12 @@ const allow: Allowlist = loadAllowlist(new URL("../config/allowlist.json", impor
 const kev = fixture("kev.json");
 const ghsa = fixture("ghsa.json");
 const nvd = fixture("nvd.json");
+const nvdRecent = fixture("nvd-recent.json");
+/** NVD stub: the severity-filtered week query gets `filtered`, the unfiltered recent query gets `recent`. */
+const nvdRoute = (filtered: unknown, recent: unknown) => (u: string) => {
+  const body = u.includes("cvssV3Severity") ? filtered : recent;
+  return typeof body === "number" ? new Response("error", { status: body }) : Response.json(body);
+};
 
 test("allowlist config lists the spec's products", () => {
   assert.equal(allow.products.length, 43);
@@ -150,4 +156,32 @@ test("security items carry their source", async () => {
   const fetchFn = stubFetch({ "www.cisa.gov": kev, "api.github.com": ghsa, "services.nvd.nist.gov": nvd });
   const items = await fetchSecurity(fetchFn, NOW, { products: allow.products, npmPackages: ["websocket-driver"] });
   assert.deepEqual(items.map((i) => i.source), ["kev", "kev", "kev", "ghsa", "ghsa", "nvd"]);
+});
+
+test("nvdRecentUrl asks for every CVE of the last 30 hours, unfiltered, in one page", () => {
+  const url = new URL(nvdRecentUrl(NOW));
+  assert.equal(url.searchParams.get("pubStartDate"), "2026-12-01T16:47:00.000Z");
+  assert.equal(url.searchParams.get("pubEndDate"), "2026-12-02T22:47:00.000Z");
+  assert.equal(url.searchParams.get("resultsPerPage"), "2000");
+  assert.equal(url.searchParams.has("cvssV3Severity"), false);
+});
+
+test("parseNvd keeps a critical CVE scored only by its CNA (CVSS 3.0, Secondary)", () => {
+  assert.deepEqual(parseNvd(nvdRecent, allow.products).map((i) => [i.id, i.context]), [
+    ["CVE-2026-990002", "CVSS 9.8 · Node.js"],
+    ["CVE-2026-125160", "CVSS 9.8 · Tailscale"],
+  ]);
+});
+
+test("fetchSecurity adds CNA-scored CVEs NVD has not analyzed yet, counted once, highest score first", async () => {
+  const fetchFn = stubFetch({ "www.cisa.gov": 500, "api.github.com": 500, "services.nvd.nist.gov": nvdRoute(nvd, nvdRecent) });
+  const items = await fetchSecurity(fetchFn, NOW, allow);
+  assert.deepEqual(items.map((i) => i.id), ["CVE-2026-125160", "CVE-2026-990002", "CVE-2026-990001"]);
+});
+
+test("fetchSecurity keeps NVD items when only one of the two NVD queries fails", async () => {
+  const recentOnly = stubFetch({ "www.cisa.gov": 500, "api.github.com": 500, "services.nvd.nist.gov": nvdRoute(500, nvdRecent) });
+  assert.deepEqual((await fetchSecurity(recentOnly, NOW, allow)).map((i) => i.id), ["CVE-2026-990002", "CVE-2026-125160"]);
+  const weekOnly = stubFetch({ "www.cisa.gov": 500, "api.github.com": 500, "services.nvd.nist.gov": nvdRoute(nvd, 500) });
+  assert.deepEqual((await fetchSecurity(weekOnly, NOW, allow)).map((i) => i.id), ["CVE-2026-125160", "CVE-2026-990001"]);
 });

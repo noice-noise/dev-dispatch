@@ -1,0 +1,97 @@
+{
+  "resultsPerPage": 2,
+  "startIndex": 0,
+  "totalResults": 2,
+  "vulnerabilities": [
+    {
+      "cve": {
+        "id": "CVE-2026-990002",
+        "sourceIdentifier": "support@hackerone.com",
+        "published": "2026-12-02T19:18:16.647",
+        "vulnStatus": "Received",
+        "descriptions": [
+          {
+            "lang": "en",
+            "value": "A use-after-free in the JSON parser of the V8 engine bundled with Node.js lets malformed input corrupt process memory."
+          }
+        ],
+        "affected": [
+          {
+            "source": "ce714d77-add3-4f53-aff5-83d477b104bb",
+            "affectedData": [
+              {
+                "vendor": "nodejs",
+                "product": "node"
+              }
+            ]
+          }
+        ],
+        "metrics": {
+          "cvssMetricV30": [
+            {
+              "source": "ce714d77-add3-4f53-aff5-83d477b104bb",
+              "type": "Secondary",
+              "cvssData": {
+                "version": "3.0",
+                "baseScore": 9.8,
+                "baseSeverity": "CRITICAL"
+              }
+            }
+          ],
+          "ssvcV203": [
+            {
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "ssvcData": {
+                "id": "CVE-2026-990002"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2026-125160",
+        "sourceIdentifier": "fixture@synthetic",
+        "published": "2026-12-02T10:00:00.000",
+        "descriptions": [
+          {
+            "lang": "en",
+            "value": "Duplicate of a KEV entry: TYPO3 CMS extension used behind Tailscale funnel allows remote code execution."
+          }
+        ],
+        "affected": [
+          {
+            "source": "fixture@synthetic",
+            "affectedData": [
+              {
+                "vendor": "TYPO3",
+                "product": "TYPO3 CMS"
+              }
+            ]
+          }
+        ],
+        "metrics": {
+          "cvssMetricV31": [
+            {
+              "source": "nvd@nist.gov",
+              "type": "Primary",
+              "cvssData": {
+                "version": "3.1",
+                "baseScore": 9.8
+              }
+            },
+            {
+              "source": "fixture@synthetic",
+              "type": "Secondary",
+              "cvssData": {
+                "version": "3.1",
+                "baseScore": 9.5
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

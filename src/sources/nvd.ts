@@ -22,6 +22,23 @@ export function nvdApiUrl(now: Date): string {
   return `https://services.nvd.nist.gov/rest/json/cves/2.0?${params}`;
 }
 
+/**
+ * NVD's cvssV3Severity filter only matches NVD's own (Primary) score, so a critical CVE
+ * scored only by its CNA, still waiting for NVD analysis, never matches it. This second
+ * query takes every CVE of the last RECENT_HOURS unfiltered and scores them locally.
+ * 30 hours covers one daily run plus slack and fits one page (a week is about 4,600 CVEs).
+ */
+export const RECENT_HOURS = 30;
+
+export function nvdRecentUrl(now: Date): string {
+  const params = new URLSearchParams({
+    pubStartDate: new Date(now.getTime() - RECENT_HOURS * 3_600_000).toISOString(),
+    pubEndDate: now.toISOString(),
+    resultsPerPage: "2000",
+  });
+  return `https://services.nvd.nist.gov/rest/json/cves/2.0?${params}`;
+}
+
 /** Highest base score across every CVSS metric and source (NVD or CNA). */
 const maxScore = (cve: Cve) =>
   Math.max(0, ...Object.values(cve.metrics ?? {}).flat().map((m) => m.cvssData?.baseScore ?? 0));

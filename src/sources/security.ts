@@ -4,7 +4,7 @@ import { getJson } from "../http.ts";
 import type { FetchFn, Item } from "../types.ts";
 import { ghsaUrl, parseGhsa } from "./ghsa.ts";
 import { KEV_URL, parseKev } from "./kev.ts";
-import { nvdApiUrl, parseNvd } from "./nvd.ts";
+import { nvdApiUrl, nvdRecentUrl, parseNvd } from "./nvd.ts";
 
 /** Rejects when `p` takes longer than `ms`, so one slow source cannot hold up the others. */
 function withTimeout<T>(p: Promise<T>, ms: number, label: string): Promise<T> {
@@ -29,7 +29,7 @@ export async function fetchSecurity(
   const results = await Promise.allSettled([
     withTimeout(getJson(fetchFn, KEV_URL), timeoutMs, "KEV").then((j) => parseKev(j, digestDate(now))),
     withTimeout(getJson(fetchFn, ghsaUrl(now), ghHeaders), timeoutMs, "GHSA").then((j) => parseGhsa(j, allow)),
-    withTimeout(getJson(fetchFn, nvdApiUrl(now)), timeoutMs, "NVD").then((j) => parseNvd(j, allow.products)),
+    fetchNvd(fetchFn, now, allow.products, timeoutMs),
   ]);
   if (results.every((r) => r.status === "rejected")) {
     throw new Error(`all security sources failed: ${results.map((r) => (r as PromiseRejectedResult).reason).join("; ")}`);
@@ -46,6 +46,25 @@ export async function fetchSecurity(
     }
   }
   return out;
+}
+
+type NvdPage = { vulnerabilities?: { cve: { id: string } }[] };
+
+/** The week of NVD-scored criticals plus the last day and a bit unfiltered; fails only if both queries fail. */
+async function fetchNvd(fetchFn: FetchFn, now: Date, products: string[], timeoutMs: number): Promise<Item[]> {
+  const pages = await Promise.allSettled([
+    withTimeout(getJson(fetchFn, nvdApiUrl(now)), timeoutMs, "NVD"),
+    withTimeout(getJson(fetchFn, nvdRecentUrl(now)), timeoutMs, "NVD recent"),
+  ]);
+  if (pages.every((p) => p.status === "rejected")) {
+    throw new Error(pages.map((p) => (p as PromiseRejectedResult).reason).join("; "));
+  }
+  const byId = new Map<string, NonNullable<NvdPage["vulnerabilities"]>[number]>();
+  for (const p of pages) {
+    if (p.status !== "fulfilled") continue;
+    for (const v of (p.value as NvdPage).vulnerabilities ?? []) if (!byId.has(v.cve.id)) byId.set(v.cve.id, v);
+  }
+  return parseNvd({ vulnerabilities: [...byId.values()] }, products);
 }
 
 /** KEV entries skip the allowlist, so they get at most this many slots ahead of stack items. */
