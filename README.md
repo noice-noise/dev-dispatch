@@ -50,10 +50,11 @@ ESV text goes to Discord only, with Crossway's copyright notice in the embed foo
 
 `config/allowlist.json` decides which security items count:
 
-- `products`: names matched as whole words against NVD vendor/product fields, NVD descriptions and advisory summaries.
+- `products`: for NVD, matched against each CVE's affected vendor/product entries (the product field, or "vendor product", must equal the name); a CVE with no affected entries is matched on its description instead. Also matched as whole words against GitHub advisory summaries.
+- `nvdAliases`: for products whose NVD entries go by another name, the lowercase `vendor/product` pairs that count, such as `"Node.js": ["nodejs/node"]`. A product listed here matches only these pairs, which also keeps out look-alikes such as `chrome-php/chrome`.
 - `npmPackages`: npm package names matched against GitHub advisories.
 
-Edit `products` by hand. Refresh `npmPackages` from your local projects with:
+Edit `products` and `nvdAliases` by hand. Refresh `npmPackages` from your local projects with:
 
 ```bash
 npm run sync-allowlist            # reads ~/dev/*/package.json
