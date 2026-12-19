@@ -235,11 +235,6 @@
     "date": "2026-12-11"
   },
   {
-    "id": "cloudflare/security-audit-skill",
-    "section": "trending",
-    "date": "2026-12-12"
-  },
-  {
     "id": "CVE-2026-131530",
     "section": "security",
     "date": "2026-12-12"
@@ -262,16 +257,6 @@
   {
     "id": "CVE-2026-145717",
     "section": "security",
-    "date": "2026-12-12"
-  },
-  {
-    "id": "DietrichGebert/ponytail",
-    "section": "trending",
-    "date": "2026-12-12"
-  },
-  {
-    "id": "forcedotcom/sf-skills",
-    "section": "trending",
     "date": "2026-12-12"
   },
   {
@@ -300,18 +285,8 @@
     "date": "2026-12-12"
   },
   {
-    "id": "MiniMax-AI/minimax-code",
-    "section": "trending",
-    "date": "2026-12-12"
-  },
-  {
     "id": "news:https://business.inquirer.net/626025/ph-poised-to-stay-as-worlds-top-rice-importer",
     "section": "living",
-    "date": "2026-12-12"
-  },
-  {
-    "id": "xtool-org/xtool",
-    "section": "trending",
     "date": "2026-12-12"
   },
   {
@@ -790,13 +765,98 @@
     "date": "2026-12-19"
   },
   {
-    "id": "verse:Proverbs 16:3",
-    "section": "verse",
-    "date": "2026-12-19"
-  },
-  {
     "id": "vllm-project/vllm-ascend",
     "section": "trending",
     "date": "2026-12-19"
+  },
+  {
+    "id": "0x4m4/hexstrike-ai",
+    "section": "trending",
+    "date": "2026-12-20"
+  },
+  {
+    "id": "CVE-2026-146857",
+    "section": "security",
+    "date": "2026-12-20"
+  },
+  {
+    "id": "CVE-2026-146859",
+    "section": "security",
+    "date": "2026-12-20"
+  },
+  {
+    "id": "CVE-2026-146868",
+    "section": "security",
+    "date": "2026-12-20"
+  },
+  {
+    "id": "CVE-2026-146879",
+    "section": "security",
+    "date": "2026-12-20"
+  },
+  {
+    "id": "CVE-2026-155117",
+    "section": "security",
+    "date": "2026-12-20"
+  },
+  {
+    "id": "fastrepl/anarlog",
+    "section": "trending",
+    "date": "2026-12-20"
+  },
+  {
+    "id": "google/GNM",
+    "section": "trending",
+    "date": "2026-12-20"
+  },
+  {
+    "id": "HKUDS/Vibe-Trading",
+    "section": "trending",
+    "date": "2026-12-20"
+  },
+  {
+    "id": "hn:50958822",
+    "section": "ai",
+    "date": "2026-12-20"
+  },
+  {
+    "id": "hn:50960304",
+    "section": "ai",
+    "date": "2026-12-20"
+  },
+  {
+    "id": "hn:50960937",
+    "section": "ai",
+    "date": "2026-12-20"
+  },
+  {
+    "id": "hn:50965083",
+    "section": "ai",
+    "date": "2026-12-20"
+  },
+  {
+    "id": "hn:50966598",
+    "section": "ai",
+    "date": "2026-12-20"
+  },
+  {
+    "id": "immich-app/immich",
+    "section": "trending",
+    "date": "2026-12-20"
+  },
+  {
+    "id": "meco:https://mecomactan.com/2026/12/17/december-17-2026-outage-notices/",
+    "section": "living",
+    "date": "2026-12-20"
+  },
+  {
+    "id": "meco:https://mecomactan.com/2026/12/18/december-18-2026-outage-notices/",
+    "section": "living",
+    "date": "2026-12-20"
+  },
+  {
+    "id": "verse:Colossians 3:23",
+    "section": "verse",
+    "date": "2026-12-20"
   }
 ]
