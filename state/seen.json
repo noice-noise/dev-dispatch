@@ -290,16 +290,6 @@
     "date": "2026-12-12"
   },
   {
-    "id": "BaaRai/ARTEX",
-    "section": "trending",
-    "date": "2026-12-13"
-  },
-  {
-    "id": "CopilotKit/OpenBot",
-    "section": "trending",
-    "date": "2026-12-13"
-  },
-  {
     "id": "hn:50859956",
     "section": "ai",
     "date": "2026-12-13"
@@ -322,21 +312,6 @@
   {
     "id": "hn:50868206",
     "section": "ai",
-    "date": "2026-12-13"
-  },
-  {
-    "id": "PathOfBuildingCommunity/PathOfBuilding-PoE2",
-    "section": "trending",
-    "date": "2026-12-13"
-  },
-  {
-    "id": "twobirdsfly/Hentai-Park",
-    "section": "trending",
-    "date": "2026-12-13"
-  },
-  {
-    "id": "weave-os/router",
-    "section": "trending",
     "date": "2026-12-13"
   },
   {
@@ -855,8 +830,88 @@
     "date": "2026-12-20"
   },
   {
-    "id": "verse:Colossians 3:23",
+    "id": "CVE-2026-155111",
+    "section": "security",
+    "date": "2026-12-21"
+  },
+  {
+    "id": "CVE-2026-155112",
+    "section": "security",
+    "date": "2026-12-21"
+  },
+  {
+    "id": "CVE-2026-41225",
+    "section": "security",
+    "date": "2026-12-21"
+  },
+  {
+    "id": "CVE-2026-58072",
+    "section": "security",
+    "date": "2026-12-21"
+  },
+  {
+    "id": "CVE-2026-58073",
+    "section": "security",
+    "date": "2026-12-21"
+  },
+  {
+    "id": "debpalash/VoiceStudio",
+    "section": "trending",
+    "date": "2026-12-21"
+  },
+  {
+    "id": "google-research/harness2",
+    "section": "trending",
+    "date": "2026-12-21"
+  },
+  {
+    "id": "HiveForensics-AI/knolo-core",
+    "section": "trending",
+    "date": "2026-12-21"
+  },
+  {
+    "id": "hn:50971112",
+    "section": "ai",
+    "date": "2026-12-21"
+  },
+  {
+    "id": "hn:50972693",
+    "section": "ai",
+    "date": "2026-12-21"
+  },
+  {
+    "id": "hn:50972876",
+    "section": "ai",
+    "date": "2026-12-21"
+  },
+  {
+    "id": "hn:50976255",
+    "section": "ai",
+    "date": "2026-12-21"
+  },
+  {
+    "id": "hn:50977135",
+    "section": "ai",
+    "date": "2026-12-21"
+  },
+  {
+    "id": "news:https://www.philstar.com/cebu-news/2026/12/21/2578234/city-designates-firecracker-zones-srp",
+    "section": "living",
+    "date": "2026-12-21"
+  },
+  {
+    "id": "openhackai/OpenHack",
+    "section": "trending",
+    "date": "2026-12-21"
+  },
+  {
+    "id": "sickn33/agentic-awesome-skills",
+    "section": "trending",
+    "date": "2026-12-21"
+  },
+  {
+    "id": "verse:1 Corinthians 10:31",
     "section": "verse",
-    "date": "2026-12-20"
+    "date": "2026-12-21"
   }
 ]
