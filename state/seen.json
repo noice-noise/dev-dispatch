@@ -315,21 +315,6 @@
     "date": "2026-12-13"
   },
   {
-    "id": "abhinavxd/libredesk",
-    "section": "trending",
-    "date": "2026-12-14"
-  },
-  {
-    "id": "AlexsJones/llmfit",
-    "section": "trending",
-    "date": "2026-12-14"
-  },
-  {
-    "id": "antoniaci/blackbird",
-    "section": "trending",
-    "date": "2026-12-14"
-  },
-  {
     "id": "hn:50876782",
     "section": "ai",
     "date": "2026-12-14"
@@ -345,11 +330,6 @@
     "date": "2026-12-14"
   },
   {
-    "id": "KeygraphHQ/shannon",
-    "section": "trending",
-    "date": "2026-12-14"
-  },
-  {
     "id": "news:https://cebudailynews.inquirer.net/793834/bigay-bigas-program-5000-cebu-city-residents-receive-10-kilos-of-rice",
     "section": "living",
     "date": "2026-12-14"
@@ -357,11 +337,6 @@
   {
     "id": "news:https://cebudailynews.inquirer.net/793877/cut-by-typhoon-tino-danao-citys-christmas-talent-show-makes-comeback",
     "section": "living",
-    "date": "2026-12-14"
-  },
-  {
-    "id": "shiyu-coder/Kronos",
-    "section": "trending",
     "date": "2026-12-14"
   },
   {
@@ -910,8 +885,93 @@
     "date": "2026-12-21"
   },
   {
-    "id": "verse:1 Corinthians 10:31",
+    "id": "1jehuang/jcode",
+    "section": "trending",
+    "date": "2026-12-22"
+  },
+  {
+    "id": "affaan-m/ECC",
+    "section": "trending",
+    "date": "2026-12-22"
+  },
+  {
+    "id": "CVE-2025-4123",
+    "section": "security",
+    "date": "2026-12-22"
+  },
+  {
+    "id": "CVE-2025-4388",
+    "section": "security",
+    "date": "2026-12-22"
+  },
+  {
+    "id": "CVE-2025-4576",
+    "section": "security",
+    "date": "2026-12-22"
+  },
+  {
+    "id": "CVE-2025-46337",
+    "section": "security",
+    "date": "2026-12-22"
+  },
+  {
+    "id": "CVE-2025-54249",
+    "section": "security",
+    "date": "2026-12-22"
+  },
+  {
+    "id": "deepseek-ai/3FS",
+    "section": "trending",
+    "date": "2026-12-22"
+  },
+  {
+    "id": "hn:50983207",
+    "section": "ai",
+    "date": "2026-12-22"
+  },
+  {
+    "id": "hn:50983657",
+    "section": "ai",
+    "date": "2026-12-22"
+  },
+  {
+    "id": "hn:50983734",
+    "section": "ai",
+    "date": "2026-12-22"
+  },
+  {
+    "id": "hn:50984048",
+    "section": "ai",
+    "date": "2026-12-22"
+  },
+  {
+    "id": "hn:50991352",
+    "section": "ai",
+    "date": "2026-12-22"
+  },
+  {
+    "id": "MengTo/Skills",
+    "section": "trending",
+    "date": "2026-12-22"
+  },
+  {
+    "id": "news:https://business.inquirer.net/627573/tariff-body-pushes-for-20-safeguard-duty-on-rice",
+    "section": "living",
+    "date": "2026-12-22"
+  },
+  {
+    "id": "news:https://www.gmanetwork.com/news/money/economy/1013327/pump-prices-down-for-2nd-straight-week-on-tuesday-dec-22-2026/story/",
+    "section": "living",
+    "date": "2026-12-22"
+  },
+  {
+    "id": "NVIDIA/garak",
+    "section": "trending",
+    "date": "2026-12-22"
+  },
+  {
+    "id": "verse:Lamentations 3:22",
     "section": "verse",
-    "date": "2026-12-21"
+    "date": "2026-12-22"
   }
 ]
