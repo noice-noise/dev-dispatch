@@ -340,21 +340,6 @@
     "date": "2026-12-14"
   },
   {
-    "id": "Alishahryar1/free-claude-code",
-    "section": "trending",
-    "date": "2026-12-15"
-  },
-  {
-    "id": "Genymobile/scrcpy",
-    "section": "trending",
-    "date": "2026-12-15"
-  },
-  {
-    "id": "heygen-com/hyperframes",
-    "section": "trending",
-    "date": "2026-12-15"
-  },
-  {
     "id": "hn:50883914",
     "section": "ai",
     "date": "2026-12-15"
@@ -380,11 +365,6 @@
     "date": "2026-12-15"
   },
   {
-    "id": "horizon-rust/horizon",
-    "section": "trending",
-    "date": "2026-12-15"
-  },
-  {
     "id": "news:https://business.inquirer.net/626419/fresh-diesel-gasoline-rollbacks-set-this-week",
     "section": "living",
     "date": "2026-12-15"
@@ -397,11 +377,6 @@
   {
     "id": "news:https://www.philstar.com/business/2026/12/15/2576842/inflation-limits-bsps-room-revive-growth",
     "section": "living",
-    "date": "2026-12-15"
-  },
-  {
-    "id": "openai/skills",
-    "section": "trending",
     "date": "2026-12-15"
   },
   {
@@ -970,8 +945,93 @@
     "date": "2026-12-22"
   },
   {
-    "id": "verse:Lamentations 3:22",
+    "id": "CVE-2024-25608",
+    "section": "security",
+    "date": "2026-12-23"
+  },
+  {
+    "id": "CVE-2024-37152",
+    "section": "security",
+    "date": "2026-12-23"
+  },
+  {
+    "id": "CVE-2024-38474",
+    "section": "security",
+    "date": "2026-12-23"
+  },
+  {
+    "id": "CVE-2026-138442",
+    "section": "security",
+    "date": "2026-12-23"
+  },
+  {
+    "id": "CVE-2026-145459",
+    "section": "security",
+    "date": "2026-12-23"
+  },
+  {
+    "id": "earendil-works/pi",
+    "section": "trending",
+    "date": "2026-12-23"
+  },
+  {
+    "id": "hacksider/Deep-Live-Cam",
+    "section": "trending",
+    "date": "2026-12-23"
+  },
+  {
+    "id": "hn:51000839",
+    "section": "ai",
+    "date": "2026-12-23"
+  },
+  {
+    "id": "hn:51002442",
+    "section": "ai",
+    "date": "2026-12-23"
+  },
+  {
+    "id": "hn:51002896",
+    "section": "ai",
+    "date": "2026-12-23"
+  },
+  {
+    "id": "hn:51002983",
+    "section": "ai",
+    "date": "2026-12-23"
+  },
+  {
+    "id": "hn:51004044",
+    "section": "ai",
+    "date": "2026-12-23"
+  },
+  {
+    "id": "kalil0321/reverse-api-engineer",
+    "section": "trending",
+    "date": "2026-12-23"
+  },
+  {
+    "id": "meco:https://mecomactan.com/2026/12/20/december-20-2026-outage-notices/",
+    "section": "living",
+    "date": "2026-12-23"
+  },
+  {
+    "id": "news:https://www.gmanetwork.com/news/money/companies/1013408/lpg-group-files-graft-complaint-vs-doe-regasco-officials/story/",
+    "section": "living",
+    "date": "2026-12-23"
+  },
+  {
+    "id": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "section": "trending",
+    "date": "2026-12-23"
+  },
+  {
+    "id": "NVIDIA/NOCA",
+    "section": "trending",
+    "date": "2026-12-23"
+  },
+  {
+    "id": "verse:Lamentations 3:23",
     "section": "verse",
-    "date": "2026-12-22"
+    "date": "2026-12-23"
   }
 ]
