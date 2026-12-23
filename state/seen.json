@@ -380,11 +380,6 @@
     "date": "2026-12-15"
   },
   {
-    "id": "BitterSecurity/Decepticon",
-    "section": "trending",
-    "date": "2026-12-16"
-  },
-  {
     "id": "CVE-2026-123903",
     "section": "security",
     "date": "2026-12-16"
@@ -392,11 +387,6 @@
   {
     "id": "CVE-2026-142119",
     "section": "security",
-    "date": "2026-12-16"
-  },
-  {
-    "id": "danieldaeschle/rusty-teams",
-    "section": "trending",
     "date": "2026-12-16"
   },
   {
@@ -425,11 +415,6 @@
     "date": "2026-12-16"
   },
   {
-    "id": "mattpocock/skills",
-    "section": "trending",
-    "date": "2026-12-16"
-  },
-  {
     "id": "meco:https://mecomactan.com/2026/12/12/december-12-2026-outage-notices/",
     "section": "living",
     "date": "2026-12-16"
@@ -437,16 +422,6 @@
   {
     "id": "news:https://www.gmanetwork.com/news/money/economy/1012723/ph-rice-imports-hit-5-36-mt-as-of-dec-10-says-da/story/",
     "section": "living",
-    "date": "2026-12-16"
-  },
-  {
-    "id": "obra/superpowers",
-    "section": "trending",
-    "date": "2026-12-16"
-  },
-  {
-    "id": "openai/plugins",
-    "section": "trending",
     "date": "2026-12-16"
   },
   {
@@ -1030,8 +1005,88 @@
     "date": "2026-12-23"
   },
   {
-    "id": "verse:Lamentations 3:23",
+    "id": "alibaba/open-code-review",
+    "section": "trending",
+    "date": "2026-12-24"
+  },
+  {
+    "id": "CVE-2026-125615",
+    "section": "security",
+    "date": "2026-12-24"
+  },
+  {
+    "id": "CVE-2026-144980",
+    "section": "security",
+    "date": "2026-12-24"
+  },
+  {
+    "id": "CVE-2026-156441",
+    "section": "security",
+    "date": "2026-12-24"
+  },
+  {
+    "id": "CVE-2026-156442",
+    "section": "security",
+    "date": "2026-12-24"
+  },
+  {
+    "id": "google/skills",
+    "section": "trending",
+    "date": "2026-12-24"
+  },
+  {
+    "id": "hn:51014479",
+    "section": "ai",
+    "date": "2026-12-24"
+  },
+  {
+    "id": "hn:51016411",
+    "section": "ai",
+    "date": "2026-12-24"
+  },
+  {
+    "id": "hn:51019938",
+    "section": "ai",
+    "date": "2026-12-24"
+  },
+  {
+    "id": "hn:51020354",
+    "section": "ai",
+    "date": "2026-12-24"
+  },
+  {
+    "id": "hn:51022703",
+    "section": "ai",
+    "date": "2026-12-24"
+  },
+  {
+    "id": "Jakubantalik/transitions.dev",
+    "section": "trending",
+    "date": "2026-12-24"
+  },
+  {
+    "id": "news:https://cebudailynews.inquirer.net/796781/cebu-pb-seeks-explanation-over-missing-tino-donation-reports",
+    "section": "living",
+    "date": "2026-12-24"
+  },
+  {
+    "id": "news:https://www.philstar.com/business/2026/12/24/2578730/razon-power-companies-expands-power-access-visayas",
+    "section": "living",
+    "date": "2026-12-24"
+  },
+  {
+    "id": "twbs/bootstrap",
+    "section": "trending",
+    "date": "2026-12-24"
+  },
+  {
+    "id": "verse:Psalm 118:24",
     "section": "verse",
-    "date": "2026-12-23"
+    "date": "2026-12-24"
+  },
+  {
+    "id": "vitejs/vite",
+    "section": "trending",
+    "date": "2026-12-24"
   }
 ]
