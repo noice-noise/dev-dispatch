@@ -425,11 +425,6 @@
     "date": "2026-12-16"
   },
   {
-    "id": "aquasecurity/trivy",
-    "section": "trending",
-    "date": "2026-12-17"
-  },
-  {
     "id": "CVE-2022-26771",
     "section": "security",
     "date": "2026-12-17"
@@ -452,11 +447,6 @@
   {
     "id": "CVE-2026-120017",
     "section": "security",
-    "date": "2026-12-17"
-  },
-  {
-    "id": "gofiber/fiber",
-    "section": "trending",
     "date": "2026-12-17"
   },
   {
@@ -485,23 +475,8 @@
     "date": "2026-12-17"
   },
   {
-    "id": "jamwithai/production-agentic-rag-course",
-    "section": "trending",
-    "date": "2026-12-17"
-  },
-  {
     "id": "news:https://business.inquirer.net/626860/rice-onion-overpricing-flagged-by-agri-chief",
     "section": "living",
-    "date": "2026-12-17"
-  },
-  {
-    "id": "shanraisshan/claude-code-best-practice",
-    "section": "trending",
-    "date": "2026-12-17"
-  },
-  {
-    "id": "Zaneris/passenger",
-    "section": "trending",
     "date": "2026-12-17"
   },
   {
@@ -1080,13 +1055,73 @@
     "date": "2026-12-24"
   },
   {
-    "id": "verse:Psalm 118:24",
-    "section": "verse",
-    "date": "2026-12-24"
-  },
-  {
     "id": "vitejs/vite",
     "section": "trending",
     "date": "2026-12-24"
+  },
+  {
+    "id": "anthropics/sandbox-runtime",
+    "section": "trending",
+    "date": "2026-12-25"
+  },
+  {
+    "id": "anthropics/skills",
+    "section": "trending",
+    "date": "2026-12-25"
+  },
+  {
+    "id": "google-gemini/demolab",
+    "section": "trending",
+    "date": "2026-12-25"
+  },
+  {
+    "id": "hn:51030873",
+    "section": "ai",
+    "date": "2026-12-25"
+  },
+  {
+    "id": "hn:51033607",
+    "section": "ai",
+    "date": "2026-12-25"
+  },
+  {
+    "id": "hn:51036170",
+    "section": "ai",
+    "date": "2026-12-25"
+  },
+  {
+    "id": "hn:51036911",
+    "section": "ai",
+    "date": "2026-12-25"
+  },
+  {
+    "id": "hn:51042083",
+    "section": "ai",
+    "date": "2026-12-25"
+  },
+  {
+    "id": "news:https://business.inquirer.net/627947/boc-implements-marcos-suspension-of-lpg-kerosene-excise-taxes",
+    "section": "living",
+    "date": "2026-12-25"
+  },
+  {
+    "id": "news:https://www.philstar.com/business/2026/12/25/2578977/food-price-spikes-stoke-inflation",
+    "section": "living",
+    "date": "2026-12-25"
+  },
+  {
+    "id": "pingdotgg/t3code",
+    "section": "trending",
+    "date": "2026-12-25"
+  },
+  {
+    "id": "stablyai/orca",
+    "section": "trending",
+    "date": "2026-12-25"
+  },
+  {
+    "id": "verse:Micah 6:8",
+    "section": "verse",
+    "date": "2026-12-25"
   }
 ]
