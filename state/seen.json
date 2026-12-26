@@ -590,11 +590,6 @@
     "date": "2026-12-19"
   },
   {
-    "id": "Leonxlnx/cinetic",
-    "section": "trending",
-    "date": "2026-12-19"
-  },
-  {
     "id": "meco:https://mecomactan.com/2026/12/16/december-16-2026-outage-notices/",
     "section": "living",
     "date": "2026-12-19"
@@ -612,26 +607,6 @@
   {
     "id": "news:https://www.philstar.com/business/2026/12/18/2577672/diesel-kerosene-prices-poised-p3-liter-rollback-during-christmas-week",
     "section": "living",
-    "date": "2026-12-19"
-  },
-  {
-    "id": "NVIDIA/physicsnemo",
-    "section": "trending",
-    "date": "2026-12-19"
-  },
-  {
-    "id": "php/php-src",
-    "section": "trending",
-    "date": "2026-12-19"
-  },
-  {
-    "id": "unitycatalog/unitycatalog",
-    "section": "trending",
-    "date": "2026-12-19"
-  },
-  {
-    "id": "vllm-project/vllm-ascend",
-    "section": "trending",
     "date": "2026-12-19"
   },
   {
@@ -1170,8 +1145,78 @@
     "date": "2026-12-26"
   },
   {
-    "id": "verse:James 1:5",
+    "id": "0x0funky/agent-sprite-forge",
+    "section": "trending",
+    "date": "2026-12-27"
+  },
+  {
+    "id": "anthropics/claude-code-action",
+    "section": "trending",
+    "date": "2026-12-27"
+  },
+  {
+    "id": "future-agi/future-agi",
+    "section": "trending",
+    "date": "2026-12-27"
+  },
+  {
+    "id": "google/or-tools",
+    "section": "trending",
+    "date": "2026-12-27"
+  },
+  {
+    "id": "hn:51054983",
+    "section": "ai",
+    "date": "2026-12-27"
+  },
+  {
+    "id": "hn:51058031",
+    "section": "ai",
+    "date": "2026-12-27"
+  },
+  {
+    "id": "hn:51062008",
+    "section": "ai",
+    "date": "2026-12-27"
+  },
+  {
+    "id": "hn:51062125",
+    "section": "ai",
+    "date": "2026-12-27"
+  },
+  {
+    "id": "hn:51062875",
+    "section": "ai",
+    "date": "2026-12-27"
+  },
+  {
+    "id": "meco:https://mecomactan.com/2026/12/23/december-23-2026-outage-notices/",
+    "section": "living",
+    "date": "2026-12-27"
+  },
+  {
+    "id": "meco:https://mecomactan.com/2026/12/24/december-24-2026-outage-notices/",
+    "section": "living",
+    "date": "2026-12-27"
+  },
+  {
+    "id": "news:https://www.gmanetwork.com/news/money/companies/1013774/gasoline-prices-seen-rising-by-up-to-p1-50-liter-diesel-by-p0-50-ahead-of-new-year/story/",
+    "section": "living",
+    "date": "2026-12-27"
+  },
+  {
+    "id": "news:https://www.philstar.com/cebu-news/2026/12/27/2579352/pdrrmo-faces-audit-inquiry-board-probes-tino-donations",
+    "section": "living",
+    "date": "2026-12-27"
+  },
+  {
+    "id": "RxinnotRstar/Rxinns-video-museum",
+    "section": "trending",
+    "date": "2026-12-27"
+  },
+  {
+    "id": "verse:James 1:19",
     "section": "verse",
-    "date": "2026-12-26"
+    "date": "2026-12-27"
   }
 ]
