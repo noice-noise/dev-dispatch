@@ -610,11 +610,6 @@
     "date": "2026-12-19"
   },
   {
-    "id": "0x4m4/hexstrike-ai",
-    "section": "trending",
-    "date": "2026-12-20"
-  },
-  {
     "id": "CVE-2026-146857",
     "section": "security",
     "date": "2026-12-20"
@@ -640,21 +635,6 @@
     "date": "2026-12-20"
   },
   {
-    "id": "fastrepl/anarlog",
-    "section": "trending",
-    "date": "2026-12-20"
-  },
-  {
-    "id": "google/GNM",
-    "section": "trending",
-    "date": "2026-12-20"
-  },
-  {
-    "id": "HKUDS/Vibe-Trading",
-    "section": "trending",
-    "date": "2026-12-20"
-  },
-  {
     "id": "hn:50958822",
     "section": "ai",
     "date": "2026-12-20"
@@ -677,11 +657,6 @@
   {
     "id": "hn:50966598",
     "section": "ai",
-    "date": "2026-12-20"
-  },
-  {
-    "id": "immich-app/immich",
-    "section": "trending",
     "date": "2026-12-20"
   },
   {
@@ -1215,8 +1190,68 @@
     "date": "2026-12-27"
   },
   {
-    "id": "verse:James 1:19",
+    "id": "HeyPuter/everything",
+    "section": "trending",
+    "date": "2026-12-28"
+  },
+  {
+    "id": "hn:51068225",
+    "section": "ai",
+    "date": "2026-12-28"
+  },
+  {
+    "id": "hn:51070459",
+    "section": "ai",
+    "date": "2026-12-28"
+  },
+  {
+    "id": "hn:51072023",
+    "section": "ai",
+    "date": "2026-12-28"
+  },
+  {
+    "id": "hn:51073598",
+    "section": "ai",
+    "date": "2026-12-28"
+  },
+  {
+    "id": "hn:51074534",
+    "section": "ai",
+    "date": "2026-12-28"
+  },
+  {
+    "id": "news:https://www.gmanetwork.com/news/money/economy/1013857/boc-suspends-excise-taxes-on-lpg-kerosene-imports-for-3-months/story/",
+    "section": "living",
+    "date": "2026-12-28"
+  },
+  {
+    "id": "news:https://www.philstar.com/business/2026/12/28/2579434/us-agency-downgrades-philippines-rice-corn-production-forecast",
+    "section": "living",
+    "date": "2026-12-28"
+  },
+  {
+    "id": "openai/whisper",
+    "section": "trending",
+    "date": "2026-12-28"
+  },
+  {
+    "id": "opendatalab/MinerU",
+    "section": "trending",
+    "date": "2026-12-28"
+  },
+  {
+    "id": "Panniantong/Agent-Reach",
+    "section": "trending",
+    "date": "2026-12-28"
+  },
+  {
+    "id": "sergebulaev/linkedin-skills",
+    "section": "trending",
+    "date": "2026-12-28"
+  },
+  {
+    "id": "verse:1 Peter 5:7",
     "section": "verse",
-    "date": "2026-12-27"
+    "date": "2026-12-28"
   }
 ]
