@@ -695,21 +695,6 @@
     "date": "2026-12-21"
   },
   {
-    "id": "debpalash/VoiceStudio",
-    "section": "trending",
-    "date": "2026-12-21"
-  },
-  {
-    "id": "google-research/harness2",
-    "section": "trending",
-    "date": "2026-12-21"
-  },
-  {
-    "id": "HiveForensics-AI/knolo-core",
-    "section": "trending",
-    "date": "2026-12-21"
-  },
-  {
     "id": "hn:50971112",
     "section": "ai",
     "date": "2026-12-21"
@@ -737,16 +722,6 @@
   {
     "id": "news:https://www.philstar.com/cebu-news/2026/12/21/2578234/city-designates-firecracker-zones-srp",
     "section": "living",
-    "date": "2026-12-21"
-  },
-  {
-    "id": "openhackai/OpenHack",
-    "section": "trending",
-    "date": "2026-12-21"
-  },
-  {
-    "id": "sickn33/agentic-awesome-skills",
-    "section": "trending",
     "date": "2026-12-21"
   },
   {
@@ -1250,8 +1225,83 @@
     "date": "2026-12-28"
   },
   {
-    "id": "verse:1 Peter 5:7",
+    "id": "BitterSecurity/Decepticon",
+    "section": "trending",
+    "date": "2026-12-29"
+  },
+  {
+    "id": "CVE-2026-139968",
+    "section": "security",
+    "date": "2026-12-29"
+  },
+  {
+    "id": "CVE-2026-152654",
+    "section": "security",
+    "date": "2026-12-29"
+  },
+  {
+    "id": "CVE-2026-155261",
+    "section": "security",
+    "date": "2026-12-29"
+  },
+  {
+    "id": "hn:51079241",
+    "section": "ai",
+    "date": "2026-12-29"
+  },
+  {
+    "id": "hn:51080837",
+    "section": "ai",
+    "date": "2026-12-29"
+  },
+  {
+    "id": "hn:51080871",
+    "section": "ai",
+    "date": "2026-12-29"
+  },
+  {
+    "id": "hn:51086611",
+    "section": "ai",
+    "date": "2026-12-29"
+  },
+  {
+    "id": "hn:51086663",
+    "section": "ai",
+    "date": "2026-12-29"
+  },
+  {
+    "id": "lusor-ai/lusor",
+    "section": "trending",
+    "date": "2026-12-29"
+  },
+  {
+    "id": "news:https://www.gmanetwork.com/news/money/economy/1013906/da-extends-pork-import-ban-by-30-days/story/",
+    "section": "living",
+    "date": "2026-12-29"
+  },
+  {
+    "id": "news:https://www.philstar.com/business/2026/12/29/2579645/bir-suspends-excise-tax-lpg-kerosene-anew",
+    "section": "living",
+    "date": "2026-12-29"
+  },
+  {
+    "id": "NVIDIA/warp",
+    "section": "trending",
+    "date": "2026-12-29"
+  },
+  {
+    "id": "thisnick/agent-wechat",
+    "section": "trending",
+    "date": "2026-12-29"
+  },
+  {
+    "id": "verse:Philippians 4:6",
     "section": "verse",
-    "date": "2026-12-28"
+    "date": "2026-12-29"
+  },
+  {
+    "id": "yushui2022/Moltskin-Browser",
+    "section": "trending",
+    "date": "2026-12-29"
   }
 ]
