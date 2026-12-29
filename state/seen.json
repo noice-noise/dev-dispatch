@@ -725,16 +725,6 @@
     "date": "2026-12-21"
   },
   {
-    "id": "1jehuang/jcode",
-    "section": "trending",
-    "date": "2026-12-22"
-  },
-  {
-    "id": "affaan-m/ECC",
-    "section": "trending",
-    "date": "2026-12-22"
-  },
-  {
     "id": "CVE-2025-4123",
     "section": "security",
     "date": "2026-12-22"
@@ -757,11 +747,6 @@
   {
     "id": "CVE-2025-54249",
     "section": "security",
-    "date": "2026-12-22"
-  },
-  {
-    "id": "deepseek-ai/3FS",
-    "section": "trending",
     "date": "2026-12-22"
   },
   {
@@ -790,11 +775,6 @@
     "date": "2026-12-22"
   },
   {
-    "id": "MengTo/Skills",
-    "section": "trending",
-    "date": "2026-12-22"
-  },
-  {
     "id": "news:https://business.inquirer.net/627573/tariff-body-pushes-for-20-safeguard-duty-on-rice",
     "section": "living",
     "date": "2026-12-22"
@@ -802,11 +782,6 @@
   {
     "id": "news:https://www.gmanetwork.com/news/money/economy/1013327/pump-prices-down-for-2nd-straight-week-on-tuesday-dec-22-2026/story/",
     "section": "living",
-    "date": "2026-12-22"
-  },
-  {
-    "id": "NVIDIA/garak",
-    "section": "trending",
     "date": "2026-12-22"
   },
   {
@@ -1295,13 +1270,93 @@
     "date": "2026-12-29"
   },
   {
-    "id": "verse:Philippians 4:6",
-    "section": "verse",
-    "date": "2026-12-29"
-  },
-  {
     "id": "yushui2022/Moltskin-Browser",
     "section": "trending",
     "date": "2026-12-29"
+  },
+  {
+    "id": "CVE-2020-15175",
+    "section": "security",
+    "date": "2026-12-30"
+  },
+  {
+    "id": "CVE-2026-149358",
+    "section": "security",
+    "date": "2026-12-30"
+  },
+  {
+    "id": "CVE-2026-161211",
+    "section": "security",
+    "date": "2026-12-30"
+  },
+  {
+    "id": "CVE-2026-52728",
+    "section": "security",
+    "date": "2026-12-30"
+  },
+  {
+    "id": "hn:51097445",
+    "section": "ai",
+    "date": "2026-12-30"
+  },
+  {
+    "id": "hn:51097527",
+    "section": "ai",
+    "date": "2026-12-30"
+  },
+  {
+    "id": "hn:51101985",
+    "section": "ai",
+    "date": "2026-12-30"
+  },
+  {
+    "id": "hn:51102198",
+    "section": "ai",
+    "date": "2026-12-30"
+  },
+  {
+    "id": "hn:51104148",
+    "section": "ai",
+    "date": "2026-12-30"
+  },
+  {
+    "id": "infiniflow/ragflow",
+    "section": "trending",
+    "date": "2026-12-30"
+  },
+  {
+    "id": "mattpocock/skills",
+    "section": "trending",
+    "date": "2026-12-30"
+  },
+  {
+    "id": "news:https://www.philstar.com/business/2026/12/30/2579850/da-extends-ban-pork-imports",
+    "section": "living",
+    "date": "2026-12-30"
+  },
+  {
+    "id": "news:https://www.philstar.com/business/2026/12/30/2579884/inflation-likely-cooled-december",
+    "section": "living",
+    "date": "2026-12-30"
+  },
+  {
+    "id": "NousResearch/hermes-agent",
+    "section": "trending",
+    "date": "2026-12-30"
+  },
+  {
+    "id": "pbakaus/impeccable",
+    "section": "trending",
+    "date": "2026-12-30"
+  },
+  {
+    "id": "shinyobjectz/raea",
+    "section": "trending",
+    "date": "2026-12-30"
+  },
+  {
+    "id": "verse:Philippians 4:7",
+    "section": "verse",
+    "date": "2026-12-30"
   }
 ]
