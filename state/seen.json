@@ -810,16 +810,6 @@
     "date": "2026-12-23"
   },
   {
-    "id": "earendil-works/pi",
-    "section": "trending",
-    "date": "2026-12-23"
-  },
-  {
-    "id": "hacksider/Deep-Live-Cam",
-    "section": "trending",
-    "date": "2026-12-23"
-  },
-  {
     "id": "hn:51000839",
     "section": "ai",
     "date": "2026-12-23"
@@ -845,11 +835,6 @@
     "date": "2026-12-23"
   },
   {
-    "id": "kalil0321/reverse-api-engineer",
-    "section": "trending",
-    "date": "2026-12-23"
-  },
-  {
     "id": "meco:https://mecomactan.com/2026/12/20/december-20-2026-outage-notices/",
     "section": "living",
     "date": "2026-12-23"
@@ -857,16 +842,6 @@
   {
     "id": "news:https://www.gmanetwork.com/news/money/companies/1013408/lpg-group-files-graft-complaint-vs-doe-regasco-officials/story/",
     "section": "living",
-    "date": "2026-12-23"
-  },
-  {
-    "id": "nextlevelbuilder/ui-ux-pro-max-skill",
-    "section": "trending",
-    "date": "2026-12-23"
-  },
-  {
-    "id": "NVIDIA/NOCA",
-    "section": "trending",
     "date": "2026-12-23"
   },
   {
@@ -1355,8 +1330,83 @@
     "date": "2026-12-30"
   },
   {
-    "id": "verse:Philippians 4:7",
+    "id": "cursor/plugins",
+    "section": "trending",
+    "date": "2026-12-31"
+  },
+  {
+    "id": "CVE-2026-107101",
+    "section": "security",
+    "date": "2026-12-31"
+  },
+  {
+    "id": "CVE-2026-107105",
+    "section": "security",
+    "date": "2026-12-31"
+  },
+  {
+    "id": "CVE-2026-13403",
+    "section": "security",
+    "date": "2026-12-31"
+  },
+  {
+    "id": "CVE-2026-149566",
+    "section": "security",
+    "date": "2026-12-31"
+  },
+  {
+    "id": "CVE-2026-94182",
+    "section": "security",
+    "date": "2026-12-31"
+  },
+  {
+    "id": "firecrawl/firecrawl",
+    "section": "trending",
+    "date": "2026-12-31"
+  },
+  {
+    "id": "hn:51114459",
+    "section": "ai",
+    "date": "2026-12-31"
+  },
+  {
+    "id": "hn:51115249",
+    "section": "ai",
+    "date": "2026-12-31"
+  },
+  {
+    "id": "hn:51120843",
+    "section": "ai",
+    "date": "2026-12-31"
+  },
+  {
+    "id": "hn:51120884",
+    "section": "ai",
+    "date": "2026-12-31"
+  },
+  {
+    "id": "hn:51121955",
+    "section": "ai",
+    "date": "2026-12-31"
+  },
+  {
+    "id": "obra/superpowers",
+    "section": "trending",
+    "date": "2026-12-31"
+  },
+  {
+    "id": "physicsdolphin/nv-uefi-unlocker",
+    "section": "trending",
+    "date": "2026-12-31"
+  },
+  {
+    "id": "togg53192-cmd/jailbreaks",
+    "section": "trending",
+    "date": "2026-12-31"
+  },
+  {
+    "id": "verse:Psalm 121:1",
     "section": "verse",
-    "date": "2026-12-30"
+    "date": "2026-12-31"
   }
 ]
