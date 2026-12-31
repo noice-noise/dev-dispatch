@@ -845,11 +845,6 @@
     "date": "2026-12-23"
   },
   {
-    "id": "alibaba/open-code-review",
-    "section": "trending",
-    "date": "2026-12-24"
-  },
-  {
     "id": "CVE-2026-125615",
     "section": "security",
     "date": "2026-12-24"
@@ -867,11 +862,6 @@
   {
     "id": "CVE-2026-156442",
     "section": "security",
-    "date": "2026-12-24"
-  },
-  {
-    "id": "google/skills",
-    "section": "trending",
     "date": "2026-12-24"
   },
   {
@@ -900,11 +890,6 @@
     "date": "2026-12-24"
   },
   {
-    "id": "Jakubantalik/transitions.dev",
-    "section": "trending",
-    "date": "2026-12-24"
-  },
-  {
     "id": "news:https://cebudailynews.inquirer.net/796781/cebu-pb-seeks-explanation-over-missing-tino-donation-reports",
     "section": "living",
     "date": "2026-12-24"
@@ -912,16 +897,6 @@
   {
     "id": "news:https://www.philstar.com/business/2026/12/24/2578730/razon-power-companies-expands-power-access-visayas",
     "section": "living",
-    "date": "2026-12-24"
-  },
-  {
-    "id": "twbs/bootstrap",
-    "section": "trending",
-    "date": "2026-12-24"
-  },
-  {
-    "id": "vitejs/vite",
-    "section": "trending",
     "date": "2026-12-24"
   },
   {
@@ -1405,8 +1380,83 @@
     "date": "2026-12-31"
   },
   {
-    "id": "verse:Psalm 121:1",
+    "id": "bytedance/deer-flow",
+    "section": "trending",
+    "date": "2027-01-01"
+  },
+  {
+    "id": "CVE-2026-160616",
+    "section": "security",
+    "date": "2027-01-01"
+  },
+  {
+    "id": "CVE-2026-160618",
+    "section": "security",
+    "date": "2027-01-01"
+  },
+  {
+    "id": "CVE-2026-160619",
+    "section": "security",
+    "date": "2027-01-01"
+  },
+  {
+    "id": "CVE-2026-160777",
+    "section": "security",
+    "date": "2027-01-01"
+  },
+  {
+    "id": "hatchet-dev/hatchet",
+    "section": "trending",
+    "date": "2027-01-01"
+  },
+  {
+    "id": "hn:51127182",
+    "section": "ai",
+    "date": "2027-01-01"
+  },
+  {
+    "id": "hn:51130170",
+    "section": "ai",
+    "date": "2027-01-01"
+  },
+  {
+    "id": "hn:51130327",
+    "section": "ai",
+    "date": "2027-01-01"
+  },
+  {
+    "id": "hn:51134890",
+    "section": "ai",
+    "date": "2027-01-01"
+  },
+  {
+    "id": "hn:51136885",
+    "section": "ai",
+    "date": "2027-01-01"
+  },
+  {
+    "id": "KeygraphHQ/shannon",
+    "section": "trending",
+    "date": "2027-01-01"
+  },
+  {
+    "id": "news:https://www.gmanetwork.com/news/money/economy/1014208/no-sale-of-p20-kilo-rice-on-new-year-s-day-january-1-2027/story/",
+    "section": "living",
+    "date": "2027-01-01"
+  },
+  {
+    "id": "OpenBMB/MiniCPM-o",
+    "section": "trending",
+    "date": "2027-01-01"
+  },
+  {
+    "id": "soxoj/maigret",
+    "section": "trending",
+    "date": "2027-01-01"
+  },
+  {
+    "id": "verse:John 3:16",
     "section": "verse",
-    "date": "2026-12-31"
+    "date": "2027-01-01"
   }
 ]
