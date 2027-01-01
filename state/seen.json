@@ -900,21 +900,6 @@
     "date": "2026-12-24"
   },
   {
-    "id": "anthropics/sandbox-runtime",
-    "section": "trending",
-    "date": "2026-12-25"
-  },
-  {
-    "id": "anthropics/skills",
-    "section": "trending",
-    "date": "2026-12-25"
-  },
-  {
-    "id": "google-gemini/demolab",
-    "section": "trending",
-    "date": "2026-12-25"
-  },
-  {
     "id": "hn:51030873",
     "section": "ai",
     "date": "2026-12-25"
@@ -947,16 +932,6 @@
   {
     "id": "news:https://www.philstar.com/business/2026/12/25/2578977/food-price-spikes-stoke-inflation",
     "section": "living",
-    "date": "2026-12-25"
-  },
-  {
-    "id": "pingdotgg/t3code",
-    "section": "trending",
-    "date": "2026-12-25"
-  },
-  {
-    "id": "stablyai/orca",
-    "section": "trending",
     "date": "2026-12-25"
   },
   {
@@ -1455,8 +1430,73 @@
     "date": "2027-01-01"
   },
   {
-    "id": "verse:John 3:16",
+    "id": "DavidHDev/react-bits",
+    "section": "trending",
+    "date": "2027-01-02"
+  },
+  {
+    "id": "hn:51139409",
+    "section": "ai",
+    "date": "2027-01-02"
+  },
+  {
+    "id": "hn:51145835",
+    "section": "ai",
+    "date": "2027-01-02"
+  },
+  {
+    "id": "hn:51146328",
+    "section": "ai",
+    "date": "2027-01-02"
+  },
+  {
+    "id": "hn:51147543",
+    "section": "ai",
+    "date": "2027-01-02"
+  },
+  {
+    "id": "hn:51147905",
+    "section": "ai",
+    "date": "2027-01-02"
+  },
+  {
+    "id": "huggingface/speech-to-speech",
+    "section": "trending",
+    "date": "2027-01-02"
+  },
+  {
+    "id": "LadybirdBrowser/ladybird",
+    "section": "trending",
+    "date": "2027-01-02"
+  },
+  {
+    "id": "news:https://www.philstar.com/business/2027/01/01/2580360/gasoline-prices-seen-rising-p2-liter-diesel-falling-first-week-2027",
+    "section": "living",
+    "date": "2027-01-02"
+  },
+  {
+    "id": "news:https://www.philstar.com/business/2027/01/02/2580379/bsp-wants-inflation-near-3-policy-shift",
+    "section": "living",
+    "date": "2027-01-02"
+  },
+  {
+    "id": "news:https://www.philstar.com/business/2027/01/02/2580382/da-slaps-additional-tariff-rice-imports",
+    "section": "living",
+    "date": "2027-01-02"
+  },
+  {
+    "id": "t8y2/motty",
+    "section": "trending",
+    "date": "2027-01-02"
+  },
+  {
+    "id": "unslothai/unsloth",
+    "section": "trending",
+    "date": "2027-01-02"
+  },
+  {
+    "id": "verse:Psalm 23:1",
     "section": "verse",
-    "date": "2027-01-01"
+    "date": "2027-01-02"
   }
 ]
